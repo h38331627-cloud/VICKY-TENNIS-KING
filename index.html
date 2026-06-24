@@ -3,179 +3,177 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VICKY TENNIS KING - Cricket Match Updates</title>
-  <meta name="description" content="Daily cricket match updates, live match, upcoming matches, completed matches, schedule, stats and reports. Powered by Vicky Tennis King." />
+  <title>VICKY TENNIS KING | Tennis Match Updates</title>
+  <meta name="description" content="Daily tennis match updates, live match stats, ATP WTA schedule, completed results, upcoming fixtures, head to head, rankings and reports. Powered by Vicky Tennis King." />
 
   <style>
     :root{
-      --bg1:#07111f;
-      --bg2:#0b1b30;
-      --card:#0f213b;
-      --card2:#132a49;
+      --bg:#06111f;
+      --bg2:#0a1b30;
+      --card:#102340;
+      --card2:#142b4a;
       --text:#ffffff;
-      --muted:#b7c7e6;
-      --accent:#ffd54a;
-      --accent2:#00e5ff;
-      --danger:#ff4d4d;
-      --success:#2ecc71;
-      --live:#ff2f5b;
+      --muted:#b9c9e6;
+      --lime:#d8ff4f;
+      --cyan:#00e4ff;
+      --green:#33d17a;
+      --red:#ff4b6e;
+      --orange:#ffb020;
       --border:rgba(255,255,255,.10);
-      --shadow:0 12px 30px rgba(0,0,0,.35);
+      --shadow:0 14px 35px rgba(0,0,0,.35);
+      --radius:24px;
     }
 
     *{
       margin:0;
       padding:0;
       box-sizing:border-box;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family:Arial, Helvetica, sans-serif;
     }
 
-    html{
-      scroll-behavior:smooth;
-    }
-
+    html{scroll-behavior:smooth;}
     body{
       background:
-        radial-gradient(circle at top right, rgba(0,229,255,.12), transparent 22%),
-        radial-gradient(circle at top left, rgba(255,213,74,.12), transparent 24%),
-        linear-gradient(180deg,var(--bg1),var(--bg2));
+        radial-gradient(circle at 10% 10%, rgba(0,228,255,.12), transparent 22%),
+        radial-gradient(circle at 90% 10%, rgba(216,255,79,.12), transparent 22%),
+        radial-gradient(circle at 50% 100%, rgba(255,75,110,.10), transparent 20%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
       color:var(--text);
       min-height:100vh;
       overflow-x:hidden;
     }
 
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
+    a{text-decoration:none;color:inherit;}
+    .container{width:min(1180px,92%);margin:auto;}
 
-    .container{
-      width:min(1180px,92%);
-      margin:auto;
-    }
-
-    /* ===== Floating Background ===== */
-    .bg-blur{
+    /* floating background */
+    .bgfx{
       position:fixed;
       inset:0;
       z-index:-1;
       overflow:hidden;
       pointer-events:none;
     }
-
-    .blob{
+    .orb{
       position:absolute;
       border-radius:50%;
       filter:blur(60px);
       opacity:.18;
-      animation:floatBlob 12s ease-in-out infinite alternate;
+      animation:float 10s ease-in-out infinite alternate;
+    }
+    .orb.one{width:260px;height:260px;background:var(--cyan);top:6%;left:-40px;}
+    .orb.two{width:300px;height:300px;background:var(--lime);top:35%;right:-80px;animation-delay:1.5s;}
+    .orb.three{width:280px;height:280px;background:var(--red);bottom:-40px;left:35%;animation-delay:2s;}
+    @keyframes float{
+      from{transform:translate(0,0) scale(1);}
+      to{transform:translate(20px,-30px) scale(1.06);}
     }
 
-    .blob.one{
-      width:280px;height:280px;
-      background:#00e5ff;
-      top:8%;
-      left:-40px;
-    }
-    .blob.two{
-      width:300px;height:300px;
-      background:#ffd54a;
-      top:42%;
-      right:-80px;
-      animation-delay:2s;
-    }
-    .blob.three{
-      width:260px;height:260px;
-      background:#ff2f5b;
-      bottom:0;
-      left:30%;
-      animation-delay:1s;
-    }
-
-    @keyframes floatBlob{
-      from{transform:translateY(0) translateX(0) scale(1);}
-      to{transform:translateY(-30px) translateX(20px) scale(1.08);}
-    }
-
-    /* ===== Top Bar ===== */
-    .top-power{
+    /* top bar */
+    .topbar{
       position:sticky;
       top:0;
-      z-index:50;
-      background:rgba(7,17,31,.75);
+      z-index:99;
+      background:rgba(6,17,31,.78);
       backdrop-filter:blur(12px);
       border-bottom:1px solid rgba(255,255,255,.08);
     }
-
-    .top-power .wrap{
+    .topbar .wrap{
       width:min(1180px,92%);
       margin:auto;
+      padding:12px 0;
       display:flex;
       justify-content:center;
       align-items:center;
-      padding:12px 0;
     }
-
-    .power-badge{
-      text-align:center;
+    .power{
+      background:linear-gradient(90deg,var(--lime),#f3ffad,var(--lime));
+      color:#101010;
       font-weight:900;
       letter-spacing:1px;
-      font-size:clamp(16px,2vw,24px);
-      padding:10px 18px;
-      border-radius:999px;
-      color:#101010;
-      background:linear-gradient(90deg,var(--accent),#fff089,var(--accent));
-      box-shadow:0 0 0 1px rgba(255,255,255,.15), 0 8px 25px rgba(255,213,74,.25);
       text-transform:uppercase;
-      animation:glowPulse 2s infinite;
+      border-radius:999px;
+      padding:10px 18px;
+      font-size:clamp(14px,2vw,24px);
+      box-shadow:0 10px 30px rgba(216,255,79,.25);
+      animation:glow 2s infinite;
+      text-align:center;
+    }
+    @keyframes glow{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.02)}
     }
 
-    @keyframes glowPulse{
-      0%,100%{transform:scale(1); box-shadow:0 0 0 1px rgba(255,255,255,.15), 0 8px 25px rgba(255,213,74,.25);}
-      50%{transform:scale(1.02); box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 12px 32px rgba(255,213,74,.42);}
+    /* ticker */
+    .ticker{
+      background:linear-gradient(90deg, rgba(255,75,110,.14), rgba(0,228,255,.12));
+      border-bottom:1px solid rgba(255,255,255,.08);
+      overflow:hidden;
+      white-space:nowrap;
+    }
+    .ticker-track{
+      display:inline-block;
+      padding:12px 0;
+      animation:marquee 24s linear infinite;
+      min-width:200%;
+    }
+    .ticker span{
+      display:inline-block;
+      margin-right:42px;
+      font-weight:800;
+      color:#eef6ff;
+      font-size:14px;
+    }
+    .live-dot{
+      display:inline-block;
+      width:9px;height:9px;border-radius:50%;
+      background:var(--red);
+      margin-right:8px;
+      box-shadow:0 0 0 0 rgba(255,75,110,.8);
+      animation:pulse 1.5s infinite;
+      vertical-align:middle;
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(255,75,110,.8)}
+      70%{box-shadow:0 0 0 12px rgba(255,75,110,0)}
+      100%{box-shadow:0 0 0 0 rgba(255,75,110,0)}
+    }
+    @keyframes marquee{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
     }
 
-    /* ===== Hero ===== */
-    .hero{
-      padding:28px 0 24px;
-    }
-
+    /* hero */
+    .hero{padding:26px 0 22px;}
     .hero-grid{
       display:grid;
       grid-template-columns:1.15fr .85fr;
       gap:22px;
-      align-items:stretch;
     }
-
-    .hero-card,
-    .promo-card{
-      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+    .hero-card,.hero-side,.card,.panel{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
       border:1px solid var(--border);
-      border-radius:26px;
+      border-radius:var(--radius);
       box-shadow:var(--shadow);
-      overflow:hidden;
-      position:relative;
     }
-
     .hero-card{
       padding:28px;
-      min-height:420px;
+      position:relative;
+      overflow:hidden;
+      min-height:460px;
       display:flex;
       flex-direction:column;
       justify-content:center;
-      isolation:isolate;
     }
-
-    .hero-card::before{
+    .hero-card:before{
       content:"";
       position:absolute;
       inset:0;
       background:
-        radial-gradient(circle at 85% 20%, rgba(255,213,74,.18), transparent 20%),
-        radial-gradient(circle at 15% 80%, rgba(0,229,255,.15), transparent 22%);
-      z-index:-1;
+        radial-gradient(circle at 85% 20%, rgba(216,255,79,.18), transparent 20%),
+        radial-gradient(circle at 15% 85%, rgba(0,228,255,.14), transparent 22%);
+      pointer-events:none;
     }
-
     .eyebrow{
       display:inline-flex;
       align-items:center;
@@ -185,65 +183,49 @@
       border-radius:999px;
       background:rgba(255,255,255,.08);
       border:1px solid rgba(255,255,255,.08);
-      color:var(--accent);
+      color:var(--lime);
       font-weight:800;
       margin-bottom:18px;
       font-size:14px;
     }
-
-    .live-dot{
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:var(--live);
-      box-shadow:0 0 0 0 rgba(255,47,91,.8);
-      animation:pulseLive 1.4s infinite;
-    }
-
-    @keyframes pulseLive{
-      0%{box-shadow:0 0 0 0 rgba(255,47,91,.8);}
-      70%{box-shadow:0 0 0 12px rgba(255,47,91,0);}
-      100%{box-shadow:0 0 0 0 rgba(255,47,91,0);}
-    }
-
     .hero h1{
-      font-size:clamp(30px,5vw,58px);
-      line-height:1.04;
+      font-size:clamp(30px,5vw,60px);
+      line-height:1.03;
       margin-bottom:14px;
       font-weight:900;
-      letter-spacing:.4px;
+      position:relative;
+      z-index:1;
     }
-
-    .hero h1 .gradient{
-      background:linear-gradient(90deg,#fff,#ffd54a,#00e5ff);
+    .hero h1 .grad{
+      background:linear-gradient(90deg,#fff,var(--lime),var(--cyan));
       -webkit-background-clip:text;
       -webkit-text-fill-color:transparent;
       background-clip:text;
       color:transparent;
     }
-
     .hero p{
       color:var(--muted);
+      line-height:1.8;
       font-size:16px;
-      line-height:1.75;
       max-width:780px;
       margin-bottom:22px;
+      position:relative;
+      z-index:1;
     }
-
     .hero-actions{
       display:flex;
       gap:14px;
       flex-wrap:wrap;
       margin-bottom:20px;
+      position:relative;
+      z-index:1;
     }
-
     .btn{
       border:none;
-      outline:none;
       cursor:pointer;
-      font-weight:800;
       border-radius:14px;
       padding:14px 20px;
+      font-weight:900;
       transition:.25s ease;
       display:inline-flex;
       align-items:center;
@@ -251,275 +233,158 @@
       gap:10px;
       font-size:15px;
     }
-
     .btn-primary{
-      background:linear-gradient(90deg,var(--accent),#fff089);
+      background:linear-gradient(90deg,var(--lime),#f3ffad);
       color:#101010;
-      box-shadow:0 10px 22px rgba(255,213,74,.22);
+      box-shadow:0 10px 25px rgba(216,255,79,.22);
     }
-
-    .btn-primary:hover{
-      transform:translateY(-2px);
-      box-shadow:0 14px 28px rgba(255,213,74,.35);
-    }
-
     .btn-secondary{
       background:rgba(255,255,255,.07);
       color:#fff;
       border:1px solid rgba(255,255,255,.10);
     }
-
-    .btn-secondary:hover{
-      transform:translateY(-2px);
-      background:rgba(255,255,255,.11);
-    }
+    .btn:hover{transform:translateY(-2px);}
 
     .hero-stats{
       display:grid;
-      grid-template-columns:repeat(3,1fr);
+      grid-template-columns:repeat(4,1fr);
       gap:12px;
       margin-top:auto;
+      position:relative;
+      z-index:1;
     }
-
-    .mini-stat{
+    .mini{
       background:rgba(255,255,255,.06);
       border:1px solid rgba(255,255,255,.08);
       border-radius:18px;
       padding:16px;
       text-align:center;
     }
+    .mini h3{font-size:24px;color:var(--lime);margin-bottom:6px;}
+    .mini p{margin:0;font-size:12px;line-height:1.5;color:#dce8ff;}
 
-    .mini-stat h3{
-      font-size:26px;
-      margin-bottom:4px;
-      color:var(--accent);
-    }
-
-    .mini-stat p{
-      margin:0;
-      color:#dce7ff;
-      font-size:13px;
-      line-height:1.4;
-    }
-
-    .promo-card{
-      padding:24px;
+    .hero-side{
+      padding:22px;
       display:flex;
       flex-direction:column;
       gap:16px;
-      justify-content:space-between;
     }
-
-    .promo-top{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:10px;
-    }
-
-    .promo-title{
+    .section-title{
       font-size:24px;
       font-weight:900;
-      line-height:1.2;
+      margin-bottom:4px;
     }
+    .subtxt{color:var(--muted);font-size:14px;line-height:1.7;}
 
-    .badge-live{
-      padding:8px 12px;
-      border-radius:999px;
-      background:rgba(255,47,91,.14);
-      border:1px solid rgba(255,47,91,.28);
-      color:#ffdbe3;
-      font-weight:800;
-      font-size:12px;
-      white-space:nowrap;
-    }
-
-    .match-score{
+    .scorebox{
       background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
       border:1px solid rgba(255,255,255,.08);
       border-radius:22px;
       padding:18px;
     }
-
-    .teams{
-      display:flex;
-      flex-direction:column;
-      gap:14px;
-      margin-bottom:12px;
-    }
-
-    .team-row{
+    .row{
       display:flex;
       justify-content:space-between;
-      align-items:center;
       gap:12px;
-      padding-bottom:10px;
+      align-items:center;
+      padding:12px 0;
       border-bottom:1px dashed rgba(255,255,255,.10);
     }
-
-    .team-row:last-child{
-      border-bottom:none;
-      padding-bottom:0;
-    }
-
-    .team-left{
+    .row:last-child{border-bottom:none;}
+    .left{
       display:flex;
       align-items:center;
       gap:12px;
     }
-
-    .team-logo{
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      background:linear-gradient(135deg,var(--accent),#ff8a00);
-      color:#101010;
-      display:grid;
-      place-items:center;
-      font-weight:900;
-      font-size:16px;
-      box-shadow:0 8px 20px rgba(0,0,0,.25);
+    .avatar{
+      width:46px;height:46px;border-radius:14px;
+      display:grid;place-items:center;
+      font-weight:900;color:#101010;
+      background:linear-gradient(135deg,var(--lime),#9eff00);
     }
-
-    .team-name{
-      font-size:16px;
-      font-weight:800;
-    }
-
-    .team-sub{
-      color:var(--muted);
-      font-size:12px;
-      margin-top:4px;
-    }
-
-    .team-score{
-      font-size:20px;
-      font-weight:900;
-      color:#fff;
-      text-align:right;
-    }
-
-    .match-note{
-      color:#d7e5ff;
-      font-size:13px;
-      line-height:1.6;
-    }
-
-    .quick-grid{
+    .avatar.alt{background:linear-gradient(135deg,var(--cyan),#7cf5ff);}
+    .name{font-size:16px;font-weight:900;}
+    .meta{font-size:12px;color:var(--muted);margin-top:4px;}
+    .score{font-weight:900;font-size:18px;text-align:right;}
+    .grid2{
       display:grid;
       grid-template-columns:repeat(2,1fr);
       gap:12px;
     }
-
-    .quick-card{
+    .smallbox{
       background:rgba(255,255,255,.05);
       border:1px solid rgba(255,255,255,.08);
       border-radius:16px;
       padding:14px;
     }
-
-    .quick-card h4{
-      font-size:13px;
-      color:var(--accent2);
+    .smallbox h4{
+      font-size:12px;
+      color:var(--cyan);
       margin-bottom:6px;
       text-transform:uppercase;
       letter-spacing:.7px;
     }
+    .smallbox p{font-size:14px;font-weight:800;line-height:1.5;}
 
-    .quick-card p{
-      color:#fff;
-      font-weight:800;
-      line-height:1.45;
-      font-size:14px;
-    }
-
-    /* ===== Section ===== */
-    .section{
-      padding:12px 0 28px;
-    }
-
-    .section-head{
+    /* section common */
+    .section{padding:10px 0 28px;}
+    .head{
       display:flex;
       justify-content:space-between;
       align-items:flex-end;
       gap:14px;
-      margin-bottom:18px;
       flex-wrap:wrap;
+      margin-bottom:18px;
     }
-
-    .section-head h2{
+    .head h2{
       font-size:clamp(22px,3vw,34px);
       font-weight:900;
-      letter-spacing:.3px;
+      margin-bottom:6px;
     }
-
-    .section-head p{
-      color:var(--muted);
-      max-width:680px;
-      line-height:1.7;
-      font-size:15px;
-    }
-
-    .pill-tabs{
+    .head p{color:var(--muted);max-width:760px;line-height:1.8;font-size:15px;}
+    .tabs{
       display:flex;
-      flex-wrap:wrap;
       gap:10px;
+      flex-wrap:wrap;
       margin-top:10px;
     }
-
-    .pill{
+    .tab{
       border:none;
       cursor:pointer;
       padding:10px 16px;
       border-radius:999px;
       background:rgba(255,255,255,.06);
       color:#fff;
-      font-weight:800;
       border:1px solid rgba(255,255,255,.08);
+      font-weight:800;
       transition:.2s;
     }
-
-    .pill.active,
-    .pill:hover{
-      background:linear-gradient(90deg,var(--accent),#fff089);
+    .tab.active,.tab:hover{
+      background:linear-gradient(90deg,var(--lime),#f3ffad);
       color:#101010;
-      transform:translateY(-1px);
     }
 
-    /* ===== Cards Grid ===== */
+    /* cards */
     .cards{
       display:grid;
       grid-template-columns:repeat(3,1fr);
       gap:18px;
     }
-
-    .match-card{
-      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
-      border:1px solid var(--border);
-      border-radius:24px;
-      box-shadow:var(--shadow);
+    .card{
       padding:20px;
       position:relative;
       overflow:hidden;
-      transition:.28s ease;
+      transition:.25s;
     }
-
-    .match-card:hover{
-      transform:translateY(-4px);
-      box-shadow:0 18px 36px rgba(0,0,0,.42);
-    }
-
-    .match-card::after{
+    .card:hover{transform:translateY(-4px);}
+    .card:after{
       content:"";
       position:absolute;
-      inset:auto -40px -40px auto;
-      width:140px;
-      height:140px;
-      border-radius:50%;
-      background:radial-gradient(circle, rgba(255,213,74,.12), transparent 70%);
+      width:140px;height:140px;border-radius:50%;
+      right:-35px;bottom:-35px;
+      background:radial-gradient(circle, rgba(216,255,79,.12), transparent 70%);
       pointer-events:none;
     }
-
     .card-top{
       display:flex;
       justify-content:space-between;
@@ -527,52 +392,27 @@
       gap:10px;
       margin-bottom:16px;
     }
-
     .tag{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
       padding:8px 12px;
       border-radius:999px;
       font-size:12px;
       font-weight:900;
-      letter-spacing:.6px;
+      letter-spacing:.5px;
       text-transform:uppercase;
       border:1px solid rgba(255,255,255,.08);
     }
-
-    .tag.live{
-      color:#fff;
-      background:rgba(255,47,91,.16);
-      border-color:rgba(255,47,91,.28);
-    }
-
-    .tag.upcoming{
-      color:#101010;
-      background:linear-gradient(90deg,var(--accent),#fff089);
-    }
-
-    .tag.completed{
-      color:#d7ffe8;
-      background:rgba(46,204,113,.16);
-      border-color:rgba(46,204,113,.28);
-    }
-
-    .small-time{
-      color:var(--muted);
-      font-size:12px;
-      font-weight:700;
-    }
-
+    .live{background:rgba(255,75,110,.16);color:#fff;border-color:rgba(255,75,110,.28);}
+    .upcoming{background:linear-gradient(90deg,var(--lime),#f3ffad);color:#101010;}
+    .completed{background:rgba(51,209,122,.16);color:#dcffe9;border-color:rgba(51,209,122,.28);}
+    .small-time{font-size:12px;color:var(--muted);font-weight:700;}
     .vs{
       display:flex;
-      align-items:center;
       justify-content:space-between;
+      align-items:center;
       gap:12px;
       margin-bottom:16px;
     }
-
-    .vs-team{
+    .vs-box{
       flex:1;
       background:rgba(255,255,255,.04);
       border:1px solid rgba(255,255,255,.08);
@@ -580,79 +420,54 @@
       padding:14px;
       text-align:center;
     }
-
-    .vs-team .name{
-      font-size:18px;
-      font-weight:900;
-      margin-bottom:8px;
-    }
-
-    .vs-team .meta{
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.5;
-    }
-
-    .vs-center{
+    .vs-box .n{font-size:18px;font-weight:900;margin-bottom:8px;}
+    .vs-box .m{font-size:13px;color:var(--muted);line-height:1.5;}
+    .vsmid{
       font-size:22px;
       font-weight:900;
-      color:var(--accent);
-      min-width:42px;
+      color:var(--lime);
+      min-width:40px;
       text-align:center;
     }
-
-    .card-bottom{
+    .bottom{
       display:flex;
-      justify-content:space-between;
       gap:12px;
       flex-wrap:wrap;
-      color:#dbe8ff;
-      font-size:13px;
-      line-height:1.6;
     }
-
-    .info-chip{
-      background:rgba(255,255,255,.05);
-      border:1px solid rgba(255,255,255,.08);
-      padding:10px 12px;
-      border-radius:14px;
+    .chip{
       flex:1;
       min-width:130px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;
+      padding:10px 12px;
+      font-size:13px;
+      line-height:1.6;
+      color:#dce8ff;
     }
-
-    .info-chip b{
+    .chip b{
       display:block;
-      color:var(--accent2);
-      margin-bottom:4px;
+      color:var(--cyan);
       font-size:12px;
+      margin-bottom:4px;
       text-transform:uppercase;
       letter-spacing:.6px;
     }
 
-    /* ===== Schedule ===== */
-    .schedule-wrap{
+    /* schedule stats layout */
+    .split{
       display:grid;
       grid-template-columns:1.05fr .95fr;
       gap:18px;
     }
-
-    .schedule-card,
-    .stats-card{
-      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
-      border:1px solid var(--border);
-      border-radius:24px;
-      box-shadow:var(--shadow);
-      padding:22px;
-    }
-
-    .schedule-list{
+    .panel{padding:22px;}
+    .list{
       display:flex;
       flex-direction:column;
       gap:14px;
-      margin-top:10px;
+      margin-top:12px;
     }
-
-    .schedule-item{
+    .item{
       display:grid;
       grid-template-columns:auto 1fr auto;
       gap:14px;
@@ -661,186 +476,254 @@
       border-radius:18px;
       background:rgba(255,255,255,.05);
       border:1px solid rgba(255,255,255,.08);
-      transition:.25s ease;
+      transition:.2s;
     }
-
-    .schedule-item:hover{
-      transform:translateX(2px);
-      background:rgba(255,255,255,.07);
-    }
-
-    .date-box{
+    .item:hover{transform:translateX(2px);}
+    .datebox{
       min-width:74px;
       text-align:center;
       padding:10px;
       border-radius:16px;
-      background:linear-gradient(180deg,var(--accent),#fff089);
+      background:linear-gradient(180deg,var(--lime),#f3ffad);
       color:#101010;
       font-weight:900;
-      box-shadow:0 10px 22px rgba(255,213,74,.18);
     }
+    .datebox .d1{font-size:12px;text-transform:uppercase;letter-spacing:.8px;}
+    .datebox .d2{font-size:26px;line-height:1.1;}
+    .item h4{font-size:17px;margin-bottom:5px;}
+    .item p{font-size:14px;color:var(--muted);line-height:1.6;}
+    .rtime{text-align:right;font-weight:900;}
+    .rtime span{display:block;color:var(--cyan);font-size:12px;margin-top:4px;}
 
-    .date-box .day{
-      font-size:12px;
-      letter-spacing:.8px;
-      text-transform:uppercase;
-    }
-
-    .date-box .num{
-      font-size:26px;
-      line-height:1.1;
-    }
-
-    .schedule-main h4{
-      font-size:17px;
-      margin-bottom:5px;
-    }
-
-    .schedule-main p{
-      color:var(--muted);
-      line-height:1.6;
-      font-size:14px;
-    }
-
-    .schedule-right{
-      text-align:right;
-      font-size:14px;
-      font-weight:800;
-      color:#fff;
-    }
-
-    .schedule-right span{
-      display:block;
-      color:var(--accent2);
-      margin-top:4px;
-      font-size:12px;
-      font-weight:700;
-    }
-
-    /* ===== Stats ===== */
     .stats-grid{
       display:grid;
       grid-template-columns:repeat(2,1fr);
       gap:14px;
       margin-top:14px;
     }
-
-    .stat-box{
+    .stat{
       background:rgba(255,255,255,.05);
       border:1px solid rgba(255,255,255,.08);
       border-radius:18px;
       padding:18px;
     }
-
-    .stat-box .label{
-      color:var(--accent2);
+    .stat .lab{
+      color:var(--cyan);
       font-size:12px;
       font-weight:900;
-      text-transform:uppercase;
       letter-spacing:.7px;
+      text-transform:uppercase;
       margin-bottom:10px;
     }
+    .stat .val{font-size:26px;font-weight:900;margin-bottom:6px;}
+    .stat .sub{font-size:13px;color:var(--muted);line-height:1.5;}
 
-    .stat-box .value{
-      font-size:26px;
+    /* rankings */
+    .rank-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .rank-card{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      text-align:center;
+      transition:.25s;
+    }
+    .rank-card:hover{transform:translateY(-4px);}
+    .rank-badge{
+      width:62px;height:62px;border-radius:50%;
+      margin:0 auto 12px;
+      display:grid;place-items:center;
+      font-weight:900;font-size:22px;color:#101010;
+      background:linear-gradient(135deg,var(--lime),#f3ffad);
+      box-shadow:0 10px 24px rgba(216,255,79,.22);
+    }
+    .rank-card h3{font-size:20px;margin-bottom:6px;}
+    .rank-card p{color:var(--muted);font-size:14px;line-height:1.7;}
+    .pts{
+      margin-top:12px;
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      font-weight:800;
+    }
+
+    /* tournaments */
+    .tour-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .tour-card{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:.25s;
+    }
+    .tour-card:hover{transform:translateY(-4px);}
+    .tour-top{
+      padding:20px;
+      min-height:160px;
+      display:flex;
+      align-items:flex-end;
+      position:relative;
+      overflow:hidden;
+    }
+    .tour-top:before{
+      content:"🎾";
+      position:absolute;
+      right:18px;top:10px;
+      font-size:58px;
+      opacity:.18;
+      transform:rotate(-15deg);
+    }
+    .gs{background:linear-gradient(135deg,#d8ff4f,#93ff00);}
+    .masters{background:linear-gradient(135deg,#00e4ff,#008cff);}
+    .wta{background:linear-gradient(135deg,#ff79c8,#ff4b6e);}
+    .tour-top span{
+      background:rgba(16,16,16,.15);
+      color:#101010;
       font-weight:900;
-      margin-bottom:6px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
     }
-
-    .stat-box .sub{
-      color:var(--muted);
+    .tour-body{padding:18px;}
+    .tour-body h3{font-size:22px;margin-bottom:10px;}
+    .tour-body p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+    .tour-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
       font-size:13px;
-      line-height:1.5;
+      color:#dce8ff;
+      font-weight:700;
     }
 
-    /* ===== Updates ===== */
+    /* h2h */
+    .h2h{
+      display:grid;
+      grid-template-columns:1fr 1.2fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .hbox{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:22px;
+      text-align:center;
+    }
+    .player-big{
+      width:86px;height:86px;border-radius:50%;
+      margin:0 auto 14px;
+      display:grid;place-items:center;
+      font-size:28px;font-weight:900;color:#101010;
+      background:linear-gradient(135deg,var(--lime),#f3ffad);
+    }
+    .player-big.alt{background:linear-gradient(135deg,var(--cyan),#7cf5ff);}
+    .hbox h3{font-size:24px;margin-bottom:6px;}
+    .hbox p{font-size:14px;color:var(--muted);line-height:1.7;}
+    .center-h2h{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:14px;
+    }
+    .h2h-score{
+      text-align:center;
+      font-size:52px;
+      font-weight:900;
+      color:var(--lime);
+      line-height:1;
+    }
+    .bar{
+      width:100%;
+      height:14px;
+      background:rgba(255,255,255,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .barfill{
+      width:58%;
+      height:100%;
+      background:linear-gradient(90deg,var(--lime),var(--cyan));
+    }
+    .h2h-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    /* reports */
     .updates{
       display:grid;
       grid-template-columns:repeat(3,1fr);
       gap:18px;
     }
-
-    .update-card{
-      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+    .update{
+      background:linear-gradient(180deg, rgba(20,43,74,.92), rgba(11,26,46,.98));
       border:1px solid var(--border);
       border-radius:24px;
       box-shadow:var(--shadow);
       overflow:hidden;
-      transition:.28s ease;
+      transition:.25s;
     }
-
-    .update-card:hover{
-      transform:translateY(-4px);
-    }
-
-    .update-cover{
+    .update:hover{transform:translateY(-4px);}
+    .cover{
       height:160px;
-      background:
-        linear-gradient(135deg, rgba(255,213,74,.95), rgba(255,138,0,.92));
       display:flex;
       align-items:flex-end;
-      justify-content:flex-start;
       padding:18px;
       position:relative;
       overflow:hidden;
     }
-
-    .update-cover::before{
-      content:"🏏";
+    .cover:before{
+      content:"🎾";
       position:absolute;
-      right:18px;
-      top:14px;
-      font-size:56px;
-      opacity:.22;
-      transform:rotate(-14deg);
+      right:18px;top:12px;
+      font-size:56px;opacity:.2;transform:rotate(-15deg);
     }
-
-    .update-cover .cover-tag{
-      background:rgba(16,16,16,.18);
+    .c1{background:linear-gradient(135deg,#d8ff4f,#93ff00);}
+    .c2{background:linear-gradient(135deg,#00e4ff,#008cff);}
+    .c3{background:linear-gradient(135deg,#33d17a,#0f8f58);}
+    .cover span{
+      background:rgba(16,16,16,.16);
       color:#101010;
       font-weight:900;
       padding:8px 12px;
       border-radius:999px;
-      backdrop-filter:blur(4px);
       font-size:12px;
     }
-
-    .update-body{
-      padding:18px;
+    .update-body{padding:18px;}
+    .update-body h3{font-size:20px;line-height:1.3;margin-bottom:10px;}
+    .update-body p{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+    .umeta{
+      display:flex;justify-content:space-between;gap:10px;
+      color:#dce8ff;font-size:13px;font-weight:700;
     }
 
-    .update-body h3{
-      font-size:20px;
-      line-height:1.3;
-      margin-bottom:10px;
-    }
-
-    .update-body p{
-      color:var(--muted);
-      font-size:14px;
-      line-height:1.75;
-      margin-bottom:14px;
-    }
-
-    .update-meta{
-      display:flex;
-      justify-content:space-between;
-      gap:10px;
-      color:#dbe8ff;
-      font-size:13px;
-      font-weight:700;
-    }
-
-    /* ===== CTA ===== */
-    .cta{
-      padding:18px 0 34px;
-    }
-
+    /* cta */
     .cta-box{
       background:
-        radial-gradient(circle at right top, rgba(0,229,255,.18), transparent 24%),
-        radial-gradient(circle at left bottom, rgba(255,213,74,.18), transparent 24%),
-        linear-gradient(180deg, rgba(19,42,73,.95), rgba(12,27,48,.98));
+        radial-gradient(circle at right top, rgba(0,228,255,.18), transparent 24%),
+        radial-gradient(circle at left bottom, rgba(216,255,79,.18), transparent 24%),
+        linear-gradient(180deg, rgba(20,43,74,.96), rgba(11,26,46,.99));
       border:1px solid var(--border);
       border-radius:28px;
       box-shadow:var(--shadow);
@@ -850,34 +733,12 @@
       gap:18px;
       align-items:center;
     }
+    .cta-box h2{font-size:clamp(24px,4vw,40px);line-height:1.15;margin-bottom:10px;}
+    .cta-box p{color:var(--muted);line-height:1.8;font-size:15px;max-width:700px;}
+    .cta-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;}
 
-    .cta-box h2{
-      font-size:clamp(24px,4vw,40px);
-      line-height:1.15;
-      margin-bottom:10px;
-      font-weight:900;
-    }
-
-    .cta-box p{
-      color:var(--muted);
-      line-height:1.8;
-      font-size:15px;
-      max-width:700px;
-    }
-
-    .cta-actions{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-
-    /* ===== Footer ===== */
-    footer{
-      padding:20px 0 40px;
-    }
-
-    .footer-box{
+    footer{padding:22px 0 40px;}
+    .footer{
       display:flex;
       justify-content:space-between;
       gap:16px;
@@ -888,604 +749,421 @@
       border:1px solid rgba(255,255,255,.08);
       border-radius:20px;
     }
+    .footer h3{font-size:18px;margin-bottom:6px;}
+    .footer p{color:var(--muted);font-size:14px;line-height:1.7;}
+    .f-right{text-align:right;color:#dce8ff;font-size:14px;line-height:1.8;}
 
-    .footer-left h3{
-      font-size:18px;
-      margin-bottom:6px;
+    .reveal{opacity:0;transform:translateY(24px);transition:all .65s ease;}
+    .reveal.show{opacity:1;transform:translateY(0);}
+
+    @media (max-width:1100px){
+      .hero-grid,.split,.cta-box,.h2h{grid-template-columns:1fr;}
+      .cards,.updates,.tour-grid,.rank-grid{grid-template-columns:repeat(2,1fr);}
+      .cta-actions{justify-content:flex-start;}
     }
-
-    .footer-left p{
-      color:var(--muted);
-      line-height:1.6;
-      font-size:14px;
+    @media (max-width:768px){
+      .cards,.updates,.tour-grid,.rank-grid,.stats-grid,.grid2,.hero-stats,.h2h-list{grid-template-columns:1fr;}
+      .item{grid-template-columns:1fr;text-align:left;}
+      .rtime,.f-right{text-align:left;}
+      .hero-card,.hero-side,.panel,.card,.rank-card,.tour-card,.hbox,.center-h2h,.update,.cta-box{border-radius:22px;}
+      .hero-card,.hero-side,.panel,.cta-box{padding:18px;}
     }
-
-    .footer-right{
-      text-align:right;
-      color:#dbe8ff;
-      font-size:14px;
-      line-height:1.8;
-    }
-
-    /* ===== Reveal ===== */
-    .reveal{
-      opacity:0;
-      transform:translateY(24px);
-      transition:all .65s ease;
-    }
-
-    .reveal.show{
-      opacity:1;
-      transform:translateY(0);
-    }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 1100px){
-      .hero-grid,
-      .schedule-wrap,
-      .cta-box{
-        grid-template-columns:1fr;
-      }
-
-      .cta-actions{
-        justify-content:flex-start;
-      }
-
-      .cards,
-      .updates{
-        grid-template-columns:repeat(2,1fr);
-      }
-    }
-
-    @media (max-width: 768px){
-      .hero{
-        padding-top:18px;
-      }
-
-      .hero-card,
-      .promo-card,
-      .match-card,
-      .schedule-card,
-      .stats-card,
-      .update-card,
-      .cta-box{
-        border-radius:22px;
-      }
-
-      .hero-card{
-        min-height:auto;
-        padding:22px 18px;
-      }
-
-      .promo-card,
-      .schedule-card,
-      .stats-card,
-      .cta-box{
-        padding:18px;
-      }
-
-      .cards,
-      .updates,
-      .stats-grid{
-        grid-template-columns:1fr;
-      }
-
-      .hero-stats{
-        grid-template-columns:1fr;
-      }
-
-      .quick-grid{
-        grid-template-columns:1fr;
-      }
-
-      .schedule-item{
-        grid-template-columns:1fr;
-        text-align:left;
-      }
-
-      .schedule-right{
-        text-align:left;
-      }
-
-      .footer-right{
-        text-align:left;
-      }
-    }
-
-    @media (max-width: 520px){
-      .container{
-        width:min(95%, 100%);
-      }
-
-      .power-badge{
-        font-size:14px;
-        padding:9px 14px;
-      }
-
-      .hero h1{
-        font-size:28px;
-      }
-
-      .btn{
-        width:100%;
-      }
-
-      .hero-actions{
-        flex-direction:column;
-      }
-
-      .vs{
-        flex-direction:column;
-      }
-
-      .vs-center{
-        transform:rotate(90deg);
-      }
-
-      .mini-stat h3{
-        font-size:24px;
-      }
+    @media (max-width:520px){
+      .container{width:min(95%,100%);}
+      .btn{width:100%;}
+      .hero-actions{flex-direction:column;}
+      .vs{flex-direction:column;}
+      .vsmid{transform:rotate(90deg);}
+      .power{font-size:14px;padding:9px 14px;}
+      .hero h1{font-size:28px;}
     }
   </style>
 </head>
 <body>
 
-  <div class="bg-blur">
-    <div class="blob one"></div>
-    <div class="blob two"></div>
-    <div class="blob three"></div>
+  <div class="bgfx">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
   </div>
 
-  <!-- ===== TOP POWERED BY ===== -->
-  <div class="top-power">
+  <!-- TOP -->
+  <div class="topbar">
     <div class="wrap">
-      <div class="power-badge">POWERED BY VICKY TENNIS KING</div>
+      <div class="power">POWERED BY VICKY TENNIS KING</div>
     </div>
   </div>
 
-  <!-- ===== HERO ===== -->
+  <!-- LIVE TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span><i class="live-dot"></i>LIVE: Djokovic vs Alcaraz - Third Set Battle On</span>
+      <span><i class="live-dot"></i>UPCOMING: Sinner vs Medvedev - ATP Night Clash</span>
+      <span><i class="live-dot"></i>RESULT: Swiatek def. Sabalenka in straight sets</span>
+      <span><i class="live-dot"></i>WTA ALERT: Gauff vs Rybakina tomorrow 8:30 PM</span>
+      <span><i class="live-dot"></i>RANKINGS: Top ATP / WTA players section updated</span>
+
+      <span><i class="live-dot"></i>LIVE: Djokovic vs Alcaraz - Third Set Battle On</span>
+      <span><i class="live-dot"></i>UPCOMING: Sinner vs Medvedev - ATP Night Clash</span>
+      <span><i class="live-dot"></i>RESULT: Swiatek def. Sabalenka in straight sets</span>
+      <span><i class="live-dot"></i>WTA ALERT: Gauff vs Rybakina tomorrow 8:30 PM</span>
+      <span><i class="live-dot"></i>RANKINGS: Top ATP / WTA players section updated</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <div class="hero-grid">
-        
         <div class="hero-card reveal">
           <div class="eyebrow">
             <span class="live-dot"></span>
-            DAILY CRICKET UPDATES • LIVE SCORES • MATCH REPORTS
+            TENNIS ONLY • LIVE MATCHES • ATP / WTA • DAILY REPORTS
           </div>
 
           <h1>
-            Cricket Match <span class="gradient">Updates, Schedule, Stats & Reports</span>
+            Premium <span class="grad">Tennis Match Updates, Schedule, Rankings & Reports</span>
           </h1>
 
           <p>
-            Get daily cricket updates, live match tracking, upcoming fixtures, completed match reports,
-            scorecards, match stats, toss insights and schedule highlights — all in one premium landing page.
-            Stay connected with <strong>VICKY TENNIS KING</strong> for the latest sports action.
+            Get complete tennis coverage in one premium landing page — live matches, upcoming fixtures, completed results,
+            ATP / WTA schedule, head-to-head blocks, rankings, tournament cards, player reports, daily match stats and Telegram updates.
+            Everything is designed only for <strong>VICKY TENNIS KING</strong>.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">
-              🚀 Join Telegram Channel
-            </a>
-            <a class="btn btn-secondary" href="#matches">
-              📅 Explore Match Sections
-            </a>
+            <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">🎾 Join Telegram Channel</a>
+            <a class="btn btn-secondary" href="#match-center">📅 Explore Match Center</a>
           </div>
 
           <div class="hero-stats">
-            <div class="mini-stat">
+            <div class="mini">
               <h3>24/7</h3>
-              <p>Match monitoring, update alerts and daily sports coverage.</p>
+              <p>Live tennis monitoring and update flow</p>
             </div>
-            <div class="mini-stat">
-              <h3>3X</h3>
-              <p>Live, upcoming and completed match tracking on one page.</p>
+            <div class="mini">
+              <h3>ATP</h3>
+              <p>Men’s match cards and tournament coverage</p>
             </div>
-            <div class="mini-stat">
+            <div class="mini">
+              <h3>WTA</h3>
+              <p>Women’s tennis fixtures and result reports</p>
+            </div>
+            <div class="mini">
               <h3>100%</h3>
-              <p>Fast mobile-friendly layout for instant cricket updates.</p>
+              <p>Responsive mobile + desktop tennis UI</p>
             </div>
           </div>
         </div>
 
-        <div class="promo-card reveal">
-          <div class="promo-top">
-            <div>
-              <div class="promo-title">Featured Live Match</div>
-              <div style="color: var(--muted); margin-top:6px; font-size:14px;">
-                Real-time styled preview block for your landing page
-              </div>
-            </div>
-            <div class="badge-live">LIVE NOW</div>
+        <div class="hero-side reveal">
+          <div>
+            <div class="section-title">Featured Live Match</div>
+            <div class="subtxt">Premium live match block for tennis landing page</div>
           </div>
 
-          <div class="match-score">
-            <div class="teams">
-              <div class="team-row">
-                <div class="team-left">
-                  <div class="team-logo">IND</div>
-                  <div>
-                    <div class="team-name">India</div>
-                    <div class="team-sub">20 overs • Batting</div>
-                  </div>
+          <div class="scorebox">
+            <div class="row">
+              <div class="left">
+                <div class="avatar">DJ</div>
+                <div>
+                  <div class="name">Novak Djokovic</div>
+                  <div class="meta">Serving • ATP Tour</div>
                 </div>
-                <div class="team-score">186/5</div>
               </div>
-
-              <div class="team-row">
-                <div class="team-left">
-                  <div class="team-logo" style="background:linear-gradient(135deg,#00e5ff,#7cf5ff);">AUS</div>
-                  <div>
-                    <div class="team-name">Australia</div>
-                    <div class="team-sub">Target: 187</div>
-                  </div>
-                </div>
-                <div class="team-score">94/3</div>
-              </div>
+              <div class="score">6-4, 3-6, 4-2</div>
             </div>
 
-            <div class="match-note">
-              Australia need <strong>93 runs</strong> from <strong>54 balls</strong>. Current run rate is climbing and
-              the chase is getting intense in the middle overs.
+            <div class="row">
+              <div class="left">
+                <div class="avatar alt">CA</div>
+                <div>
+                  <div class="name">Carlos Alcaraz</div>
+                  <div class="meta">Receiving</div>
+                </div>
+              </div>
+              <div class="score">4-6, 6-3, 2-4</div>
             </div>
           </div>
 
-          <div class="quick-grid">
-            <div class="quick-card">
+          <div class="grid2">
+            <div class="smallbox">
               <h4>Top Performer</h4>
-              <p>Virat Kohli — 72 (41) with 6 fours and 3 sixes.</p>
+              <p>Djokovic — 9 aces, 71% first serve, 3/5 break points converted.</p>
             </div>
-            <div class="quick-card">
-              <h4>Bowling Watch</h4>
-              <p>Bumrah — 2 wickets, economy 5.7 in pressure overs.</p>
+            <div class="smallbox">
+              <h4>Match Trend</h4>
+              <p>Alcaraz pushing baseline pace, but errors hurting on pressure points.</p>
             </div>
-            <div class="quick-card">
-              <h4>Match Time</h4>
-              <p id="currentTime">Loading current time...</p>
+            <div class="smallbox">
+              <h4>Current Time</h4>
+              <p id="liveClock">Loading...</p>
             </div>
-            <div class="quick-card">
-              <h4>Next Update</h4>
-              <p>Powerplay summary, wicket alerts and chase equation refresh.</p>
+            <div class="smallbox">
+              <h4>Next Alert</h4>
+              <p>Third set summary + break-point pressure update.</p>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ===== MATCHES ===== -->
-  <section class="section" id="matches">
+  <!-- MATCH CENTER -->
+  <section class="section" id="match-center">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="head reveal">
         <div>
-          <h2>Match Center</h2>
-          <p>
-            Browse live matches, upcoming fixtures and completed results. These cards are designed for a sports landing page feel and can be edited anytime with your latest updates.
-          </p>
-          <div class="pill-tabs">
-            <button class="pill active" data-filter="all">All Matches</button>
-            <button class="pill" data-filter="live">Live Match</button>
-            <button class="pill" data-filter="upcoming">Upcoming Match</button>
-            <button class="pill" data-filter="completed">Completed Match</button>
+          <h2>Tennis Match Center</h2>
+          <p>Live, upcoming and completed tennis match cards. ATP and WTA style tabs included below for a full tennis-only landing page experience.</p>
+          <div class="tabs">
+            <button class="tab active" data-filter="all">All Matches</button>
+            <button class="tab" data-filter="live">Live Match</button>
+            <button class="tab" data-filter="upcoming">Upcoming Match</button>
+            <button class="tab" data-filter="completed">Completed Match</button>
+            <button class="tab" data-tour="all">All Tours</button>
+            <button class="tab" data-tour="ATP">ATP</button>
+            <button class="tab" data-tour="WTA">WTA</button>
           </div>
         </div>
       </div>
 
       <div class="cards" id="matchCards">
-        <!-- LIVE -->
-        <div class="match-card reveal" data-type="live">
+        <div class="card reveal" data-type="live" data-tour="ATP">
           <div class="card-top">
             <div class="tag live">🔴 Live Match</div>
-            <div class="small-time">Updated 2 mins ago</div>
+            <div class="small-time">Updated 1 min ago</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">India</div>
-              <div class="meta">186/5 (20)</div>
+            <div class="vs-box">
+              <div class="n">Djokovic</div>
+              <div class="m">6-4, 3-6, 4-2</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">Australia</div>
-              <div class="meta">94/3 (11)</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Alcaraz</div>
+              <div class="m">4-6, 6-3, 2-4</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Venue</b>
-              Wankhede Stadium, Mumbai
-            </div>
-            <div class="info-chip">
-              <b>Status</b>
-              Australia need 93 runs in 54 balls
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Tournament</b>ATP Masters • Centre Court</div>
+            <div class="chip"><b>Status</b>Djokovic leading in deciding set</div>
           </div>
         </div>
 
-        <!-- UPCOMING -->
-        <div class="match-card reveal" data-type="upcoming">
+        <div class="card reveal" data-type="upcoming" data-tour="ATP">
           <div class="card-top">
-            <div class="tag upcoming">Upcoming Match</div>
-            <div class="small-time">Today • 7:30 PM</div>
+            <div class="tag upcoming">Upcoming</div>
+            <div class="small-time">Today • 6:00 PM</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">CSK</div>
-              <div class="meta">Home Fixture</div>
+            <div class="vs-box">
+              <div class="n">Jannik Sinner</div>
+              <div class="m">Top Seed • Hard Court</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">MI</div>
-              <div class="meta">Away Fixture</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Medvedev</div>
+              <div class="m">Defensive Counterpuncher</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Series</b>
-              T20 League Clash
-            </div>
-            <div class="info-chip">
-              <b>Focus</b>
-              Toss, playing XI and key fantasy picks
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Focus</b>Serve battle, baseline control and tiebreak watch</div>
+            <div class="chip"><b>Tour</b>ATP</div>
           </div>
         </div>
 
-        <!-- COMPLETED -->
-        <div class="match-card reveal" data-type="completed">
+        <div class="card reveal" data-type="completed" data-tour="WTA">
           <div class="card-top">
             <div class="tag completed">Completed</div>
             <div class="small-time">Yesterday</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">England</div>
-              <div class="meta">164/8 (20)</div>
+            <div class="vs-box">
+              <div class="n">Swiatek</div>
+              <div class="m">6-2, 6-4</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">Pakistan</div>
-              <div class="meta">168/6 (19.2)</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Sabalenka</div>
+              <div class="m">2-6, 4-6</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Result</b>
-              Pakistan won by 4 wickets
-            </div>
-            <div class="info-chip">
-              <b>Player of Match</b>
-              Rizwan • 61 off 39
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Result</b>Swiatek won in straight sets</div>
+            <div class="chip"><b>Highlight</b>Dominant return game and break conversion</div>
           </div>
         </div>
 
-        <!-- LIVE 2 -->
-        <div class="match-card reveal" data-type="live">
+        <div class="card reveal" data-type="live" data-tour="ATP">
           <div class="card-top">
             <div class="tag live">🔴 Live Match</div>
             <div class="small-time">Just now</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">SRH</div>
-              <div class="meta">142/4 (15.4)</div>
+            <div class="vs-box">
+              <div class="n">Zverev</div>
+              <div class="m">7-6, 2-3</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">KKR</div>
-              <div class="meta">Yet to bat</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Rublev</div>
+              <div class="m">6-7, 3-2</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Momentum</b>
-              Run rate 9.06, final overs loading
-            </div>
-            <div class="info-chip">
-              <b>Highlight</b>
-              Set batter nearing fifty
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Momentum</b>Long rallies and service pressure in second set</div>
+            <div class="chip"><b>Watch</b>Break-point battle intensifying</div>
           </div>
         </div>
 
-        <!-- UPCOMING 2 -->
-        <div class="match-card reveal" data-type="upcoming">
+        <div class="card reveal" data-type="upcoming" data-tour="WTA">
           <div class="card-top">
-            <div class="tag upcoming">Upcoming Match</div>
-            <div class="small-time">Tomorrow • 3:00 PM</div>
+            <div class="tag upcoming">Upcoming</div>
+            <div class="small-time">Tomorrow • 8:30 PM</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">South Africa</div>
-              <div class="meta">ODI Fixture</div>
+            <div class="vs-box">
+              <div class="n">Rybakina</div>
+              <div class="m">Power Server</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">New Zealand</div>
-              <div class="meta">ODI Fixture</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Gauff</div>
+              <div class="m">Defensive Retriever</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Preview</b>
-              Pitch report and bowling-friendly conditions
-            </div>
-            <div class="info-chip">
-              <b>Watch</b>
-              Toss impact and opening partnership
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Preview</b>Power serving vs speed and retrieval battle</div>
+            <div class="chip"><b>Tour</b>WTA</div>
           </div>
         </div>
 
-        <!-- COMPLETED 2 -->
-        <div class="match-card reveal" data-type="completed">
+        <div class="card reveal" data-type="completed" data-tour="ATP">
           <div class="card-top">
             <div class="tag completed">Completed</div>
             <div class="small-time">2 days ago</div>
           </div>
-
           <div class="vs">
-            <div class="vs-team">
-              <div class="name">Bangladesh</div>
-              <div class="meta">211 all out</div>
+            <div class="vs-box">
+              <div class="n">Tsitsipas</div>
+              <div class="m">4-6, 7-5, 3-6</div>
             </div>
-            <div class="vs-center">VS</div>
-            <div class="vs-team">
-              <div class="name">Sri Lanka</div>
-              <div class="meta">214/5</div>
+            <div class="vsmid">VS</div>
+            <div class="vs-box">
+              <div class="n">Rune</div>
+              <div class="m">6-4, 5-7, 6-3</div>
             </div>
           </div>
-
-          <div class="card-bottom">
-            <div class="info-chip">
-              <b>Result</b>
-              Sri Lanka won by 5 wickets
-            </div>
-            <div class="info-chip">
-              <b>Turning Point</b>
-              86-run middle order stand
-            </div>
+          <div class="bottom">
+            <div class="chip"><b>Result</b>Rune won after three-set battle</div>
+            <div class="chip"><b>Turning Point</b>Early break in deciding set</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== SCHEDULE + STATS ===== -->
+  <!-- SCHEDULE + STATS -->
   <section class="section" id="schedule">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="head reveal">
         <div>
-          <h2>Daily Match Schedule & Stats</h2>
-          <p>
-            A clean dashboard section for daily fixtures, time slots, tournament notes and overall cricket performance indicators.
-          </p>
+          <h2>Daily Tennis Schedule & Match Stats</h2>
+          <p>Schedule area for ATP / WTA fixtures plus a tennis statistics dashboard with daily match totals, serve numbers and performance blocks.</p>
         </div>
       </div>
 
-      <div class="schedule-wrap">
-        <div class="schedule-card reveal">
-          <h3 style="font-size:26px; margin-bottom:6px;">Upcoming Match Schedule</h3>
-          <p style="color:var(--muted); line-height:1.7; margin-bottom:8px;">
-            Daily match listing area — you can replace these fixtures with your own daily updates whenever needed.
-          </p>
+      <div class="split">
+        <div class="panel reveal">
+          <h3 style="font-size:26px;margin-bottom:6px;">Upcoming Tennis Schedule</h3>
+          <p class="subtxt">Replace these with your own daily tennis fixtures, tournament rounds and live timing updates.</p>
 
-          <div class="schedule-list">
-            <div class="schedule-item">
-              <div class="date-box">
-                <div class="day">Mon</div>
-                <div class="num">24</div>
+          <div class="list">
+            <div class="item">
+              <div class="datebox">
+                <div class="d1">Mon</div>
+                <div class="d2">24</div>
               </div>
-              <div class="schedule-main">
-                <h4>India vs Australia</h4>
-                <p>T20 International • Evening match • Toss update before start.</p>
+              <div>
+                <h4>Djokovic vs Alcaraz</h4>
+                <p>ATP Masters • Semi Final • Big baseline battle expected</p>
               </div>
-              <div class="schedule-right">
-                7:30 PM
-                <span>Prime Match</span>
-              </div>
+              <div class="rtime">7:30 PM <span>Featured Match</span></div>
             </div>
 
-            <div class="schedule-item">
-              <div class="date-box">
-                <div class="day">Tue</div>
-                <div class="num">25</div>
+            <div class="item">
+              <div class="datebox">
+                <div class="d1">Tue</div>
+                <div class="d2">25</div>
               </div>
-              <div class="schedule-main">
-                <h4>CSK vs MI</h4>
-                <p>League showdown • Big rivalry • Fantasy and pitch report focus.</p>
+              <div>
+                <h4>Sinner vs Medvedev</h4>
+                <p>Quarter Final • Serve hold pressure and long rally exchanges</p>
               </div>
-              <div class="schedule-right">
-                3:30 PM
-                <span>Weekend Buzz</span>
-              </div>
+              <div class="rtime">5:00 PM <span>ATP Tour</span></div>
             </div>
 
-            <div class="schedule-item">
-              <div class="date-box">
-                <div class="day">Wed</div>
-                <div class="num">26</div>
+            <div class="item">
+              <div class="datebox">
+                <div class="d1">Wed</div>
+                <div class="d2">26</div>
               </div>
-              <div class="schedule-main">
-                <h4>Pakistan vs England</h4>
-                <p>Night match • Key bowling battle and middle overs pressure phase.</p>
+              <div>
+                <h4>Swiatek vs Sabalenka</h4>
+                <p>WTA Headliner • Aggressive return game vs power serving</p>
               </div>
-              <div class="schedule-right">
-                8:00 PM
-                <span>Watchlist</span>
-              </div>
+              <div class="rtime">8:15 PM <span>WTA Tour</span></div>
             </div>
 
-            <div class="schedule-item">
-              <div class="date-box">
-                <div class="day">Thu</div>
-                <div class="num">27</div>
+            <div class="item">
+              <div class="datebox">
+                <div class="d1">Thu</div>
+                <div class="d2">27</div>
               </div>
-              <div class="schedule-main">
-                <h4>South Africa vs New Zealand</h4>
-                <p>ODI contest • Swing conditions and all-rounder matchup expected.</p>
+              <div>
+                <h4>Gauff vs Rybakina</h4>
+                <p>Grass court clash • fast points, net approaches and serve pressure</p>
               </div>
-              <div class="schedule-right">
-                1:30 PM
-                <span>Day Match</span>
-              </div>
+              <div class="rtime">3:00 PM <span>Centre Court</span></div>
             </div>
           </div>
         </div>
 
-        <div class="stats-card reveal">
-          <h3 style="font-size:26px; margin-bottom:6px;">Cricket Match Stats</h3>
-          <p style="color:var(--muted); line-height:1.7;">
-            Showcase key numbers, form trends and update summaries in a premium card layout.
-          </p>
+        <div class="panel reveal">
+          <h3 style="font-size:26px;margin-bottom:6px;">Tennis Match Stats</h3>
+          <p class="subtxt">Use these boxes for live match counts, ace leaders, first serve percentages and longest match summaries.</p>
 
           <div class="stats-grid">
-            <div class="stat-box">
-              <div class="label">Today Matches</div>
-              <div class="value">08</div>
-              <div class="sub">Live + scheduled fixtures across tournaments and leagues.</div>
+            <div class="stat">
+              <div class="lab">Today Matches</div>
+              <div class="val">12</div>
+              <div class="sub">Live + scheduled ATP and WTA matches</div>
             </div>
-
-            <div class="stat-box">
-              <div class="label">Live Matches</div>
-              <div class="value">02</div>
-              <div class="sub">Currently active games with score updates and momentum tracking.</div>
+            <div class="stat">
+              <div class="lab">Live Matches</div>
+              <div class="val">03</div>
+              <div class="sub">Currently active tennis matches with score tracking</div>
             </div>
-
-            <div class="stat-box">
-              <div class="label">Highest Score</div>
-              <div class="value">212/4</div>
-              <div class="sub">Top innings benchmark from the latest completed match set.</div>
+            <div class="stat">
+              <div class="lab">Most Aces</div>
+              <div class="val">17</div>
+              <div class="sub">Top ace count from latest featured match</div>
             </div>
-
-            <div class="stat-box">
-              <div class="label">Best Strike Rate</div>
-              <div class="value">186.5</div>
-              <div class="sub">Fastest scoring performance from a top-order batter recently.</div>
+            <div class="stat">
+              <div class="lab">Best 1st Serve %</div>
+              <div class="val">78%</div>
+              <div class="sub">Best serving accuracy among featured players</div>
             </div>
-
-            <div class="stat-box">
-              <div class="label">Best Bowling</div>
-              <div class="value">4/19</div>
-              <div class="sub">Most impactful spell recorded in the recent fixtures board.</div>
+            <div class="stat">
+              <div class="lab">Longest Match</div>
+              <div class="val">3h 24m</div>
+              <div class="sub">Marathon three-set contest from tournament slate</div>
             </div>
-
-            <div class="stat-box">
-              <div class="label">Next Big Match</div>
-              <div class="value">CSK vs MI</div>
-              <div class="sub">One of the biggest fixtures lined up for the next update cycle.</div>
+            <div class="stat">
+              <div class="lab">Next Big Match</div>
+              <div class="val">Sinner vs Medvedev</div>
+              <div class="sub">High-profile ATP clash in next update cycle</div>
             </div>
           </div>
         </div>
@@ -1493,105 +1171,221 @@
     </div>
   </section>
 
-  <!-- ===== UPDATES ===== -->
-  <section class="section" id="updates">
+  <!-- RANKINGS -->
+  <section class="section" id="rankings">
     <div class="container">
-      <div class="section-head reveal">
+      <div class="head reveal">
         <div>
-          <h2>Daily Cricket Updates & Reports</h2>
-          <p>
-            Use these cards for toss reports, match previews, score updates, result summaries and community-style daily sports insights.
-          </p>
+          <h2>Top Tennis Players / Rankings</h2>
+          <p>Dedicated player ranking section for your tennis landing page. You can replace names, ranks and points with your own latest updates anytime.</p>
+        </div>
+      </div>
+
+      <div class="rank-grid">
+        <div class="rank-card reveal">
+          <div class="rank-badge">1</div>
+          <h3>Jannik Sinner</h3>
+          <p>ATP top-ranked contender with elite baseline control and improved serve consistency.</p>
+          <div class="pts">Points: 9,300</div>
+        </div>
+
+        <div class="rank-card reveal">
+          <div class="rank-badge">2</div>
+          <h3>Carlos Alcaraz</h3>
+          <p>Explosive all-court game, aggressive return style and elite movement under pressure.</p>
+          <div class="pts">Points: 8,950</div>
+        </div>
+
+        <div class="rank-card reveal">
+          <div class="rank-badge">1</div>
+          <h3>Iga Swiatek</h3>
+          <p>WTA leader with dominant return patterns, heavy topspin and relentless consistency.</p>
+          <div class="pts">Points: 10,120</div>
+        </div>
+
+        <div class="rank-card reveal">
+          <div class="rank-badge">2</div>
+          <h3>Aryna Sabalenka</h3>
+          <p>Power-based WTA force with aggressive ball striking and first-strike tennis approach.</p>
+          <div class="pts">Points: 8,780</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENTS -->
+  <section class="section" id="tournaments">
+    <div class="container">
+      <div class="head reveal">
+        <div>
+          <h2>Tournament Coverage</h2>
+          <p>Grand Slam, ATP Masters and WTA event blocks for previews, schedules, tournament reports and result summaries.</p>
+        </div>
+      </div>
+
+      <div class="tour-grid">
+        <div class="tour-card reveal">
+          <div class="tour-top gs"><span>Grand Slam</span></div>
+          <div class="tour-body">
+            <h3>Grand Slam Coverage</h3>
+            <p>Australian Open, Roland Garros, Wimbledon and US Open match previews, draw tracking, result reports and daily storylines.</p>
+            <div class="tour-meta">
+              <span>Majors</span>
+              <span>Premium Coverage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card reveal">
+          <div class="tour-top masters"><span>ATP Masters</span></div>
+          <div class="tour-body">
+            <h3>ATP 1000 / ATP Tour</h3>
+            <p>Big ATP clashes, head-to-head previews, hard-court trends, clay form, grass matchups and performance updates.</p>
+            <div class="tour-meta">
+              <span>ATP</span>
+              <span>Daily Fixtures</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tour-card reveal">
+          <div class="tour-top wta"><span>WTA Tour</span></div>
+          <div class="tour-body">
+            <h3>WTA Match Reports</h3>
+            <p>WTA schedule, women’s match analysis, power hitters, defensive battles, ranking movement and result summaries.</p>
+            <div class="tour-meta">
+              <span>WTA</span>
+              <span>Result + Preview</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H2H -->
+  <section class="section" id="h2h">
+    <div class="container">
+      <div class="head reveal">
+        <div>
+          <h2>Head To Head Spotlight</h2>
+          <p>A dedicated tennis H2H section for blockbuster matchups. You can swap the player names and stats anytime with your latest tennis content.</p>
+        </div>
+      </div>
+
+      <div class="h2h">
+        <div class="hbox reveal">
+          <div class="player-big">DJ</div>
+          <h3>Djokovic</h3>
+          <p>Elite returner, great defense, clutch under pressure and strong service rhythm in long matches.</p>
+        </div>
+
+        <div class="center-h2h reveal">
+          <div class="h2h-score">7 - 5</div>
+          <p class="subtxt" style="text-align:center;">Head-to-head style display between two featured tennis stars.</p>
+          <div class="bar"><div class="barfill"></div></div>
+
+          <div class="h2h-list">
+            <div class="smallbox">
+              <h4>Last Meeting</h4>
+              <p>Djokovic won in 3 sets after late break-point conversion.</p>
+            </div>
+            <div class="smallbox">
+              <h4>Surface Edge</h4>
+              <p>Alcaraz stronger in long baseline exchanges on slower courts.</p>
+            </div>
+            <div class="smallbox">
+              <h4>Serve Battle</h4>
+              <p>Djokovic more accurate on first serve under pressure.</p>
+            </div>
+            <div class="smallbox">
+              <h4>Watch Point</h4>
+              <p>Break-point saving ability could decide the match.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hbox reveal">
+          <div class="player-big alt">CA</div>
+          <h3>Alcaraz</h3>
+          <p>Explosive movement, fearless shot-making, heavy forehand pace and aggressive court positioning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="section" id="reports">
+    <div class="container">
+      <div class="head reveal">
+        <div>
+          <h2>Daily Tennis Reports & Updates</h2>
+          <p>Sections for previews, live reports, post-match summaries, rankings movement, tactical notes and daily tennis insights.</p>
         </div>
       </div>
 
       <div class="updates">
-        <div class="update-card reveal">
-          <div class="update-cover">
-            <div class="cover-tag">Match Preview</div>
-          </div>
+        <div class="update reveal">
+          <div class="cover c1"><span>Match Preview</span></div>
           <div class="update-body">
-            <h3>Big Evening Clash: Key Players To Watch Before Toss</h3>
-            <p>
-              Track opening combinations, bowling matchups, likely impact players and toss advantage before the game begins.
-            </p>
-            <div class="update-meta">
-              <span>Preview Desk</span>
-              <span>5 min read</span>
-            </div>
+            <h3>Big Match Preview: Tactical Battle Before First Serve</h3>
+            <p>Track serving patterns, return strength, baseline consistency, surface advantage and pressure-point performance before the match begins.</p>
+            <div class="umeta"><span>Preview Desk</span><span>5 min read</span></div>
           </div>
         </div>
 
-        <div class="update-card reveal">
-          <div class="update-cover" style="background:linear-gradient(135deg, rgba(0,229,255,.95), rgba(0,110,255,.9));">
-            <div class="cover-tag">Live Report</div>
-          </div>
+        <div class="update reveal">
+          <div class="cover c2"><span>Live Report</span></div>
           <div class="update-body">
-            <h3>Live Chase Alert: Required Run Rate Climbs After Wicket Burst</h3>
-            <p>
-              Momentum swings, wickets in clusters, middle-over control and pressure moments can be highlighted here in live format.
-            </p>
-            <div class="update-meta">
-              <span>Live Center</span>
-              <span>Updated now</span>
-            </div>
+            <h3>Live Match Alert: Break Point Pressure Changes Momentum</h3>
+            <p>Momentum swings, service breaks, long deuce games, tie-break drama and clutch rallies can be highlighted here in live report format.</p>
+            <div class="umeta"><span>Live Center</span><span>Updated now</span></div>
           </div>
         </div>
 
-        <div class="update-card reveal">
-          <div class="update-cover" style="background:linear-gradient(135deg, rgba(46,204,113,.95), rgba(9,125,71,.92));">
-            <div class="cover-tag">Result Summary</div>
-          </div>
+        <div class="update reveal">
+          <div class="cover c3"><span>Result Summary</span></div>
           <div class="update-body">
-            <h3>Completed Match Report: Strong Finish Seals Comfortable Win</h3>
-            <p>
-              Add result breakdown, player of the match, turning points, innings summary and bowling performance recap in this section.
-            </p>
-            <div class="update-meta">
-              <span>Post Match</span>
-              <span>8 min read</span>
-            </div>
+            <h3>Completed Match Report: Straight-Set Win With Dominant Serving</h3>
+            <p>Add result breakdown, turning points, ace count, first serve numbers, break conversion and full match summary in this section.</p>
+            <div class="umeta"><span>Post Match</span><span>8 min read</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== CTA ===== -->
-  <section class="cta">
+  <!-- CTA -->
+  <section class="section">
     <div class="container">
       <div class="cta-box reveal">
         <div>
-          <h2>Join For Daily Cricket Match Updates, Schedules & Match Reports</h2>
+          <h2>Join For Daily Tennis Match Updates, ATP/WTA Schedule & Reports</h2>
           <p>
-            Stay connected for live match alerts, upcoming schedules, completed results, score trends, cricket analysis,
-            report cards and daily sports coverage — all powered under the <strong>VICKY TENNIS KING</strong> brand.
+            Stay connected for live tennis alerts, upcoming schedules, completed results, player match reports,
+            head-to-head previews, rankings and daily tournament coverage — all under <strong>VICKY TENNIS KING</strong>.
           </p>
         </div>
 
         <div class="cta-actions">
-          <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">
-            📲 Join Telegram Now
-          </a>
-          <a class="btn btn-secondary" href="#schedule">
-            📊 View Schedule & Stats
-          </a>
+          <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">🎾 Join Telegram Now</a>
+          <a class="btn btn-secondary" href="#rankings">🏆 View Rankings</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- FOOTER -->
   <footer>
     <div class="container">
-      <div class="footer-box reveal">
-        <div class="footer-left">
+      <div class="footer reveal">
+        <div>
           <h3>VICKY TENNIS KING</h3>
           <p>
-            Cricket match updates • Live score style cards • Upcoming fixtures • Completed results • Daily schedule • Match stats
+            Tennis only landing page • Live matches • Upcoming fixtures • Completed results • ATP/WTA schedule • Rankings • H2H • Reports
           </p>
         </div>
-        <div class="footer-right">
+        <div class="f-right">
           <div><strong>Powered By:</strong> VICKY TENNIS KING</div>
           <div id="footerDate">Loading date...</div>
         </div>
@@ -1600,78 +1394,81 @@
   </footer>
 
   <script>
-    // ===== Current Time & Date =====
+    // CLOCK
     function updateClock(){
       const now = new Date();
-      const optionsTime = {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      };
-      const optionsDate = {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      };
+      const timeText = now.toLocaleTimeString('en-IN', {
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit'
+      });
+      const dateText = now.toLocaleDateString('en-IN', {
+        weekday:'long',
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+      });
 
-      const timeText = now.toLocaleTimeString('en-IN', optionsTime);
-      const dateText = now.toLocaleDateString('en-IN', optionsDate);
-
-      const timeEl = document.getElementById('currentTime');
+      const liveClock = document.getElementById('liveClock');
       const footerDate = document.getElementById('footerDate');
-
-      if(timeEl) timeEl.textContent = timeText;
+      if(liveClock) liveClock.textContent = timeText;
       if(footerDate) footerDate.textContent = dateText;
     }
-
     updateClock();
-    setInterval(updateClock, 1000);
+    setInterval(updateClock,1000);
 
-    // ===== Reveal On Scroll =====
+    // reveal on scroll
     const reveals = document.querySelectorAll('.reveal');
-
-    const revealObserver = new IntersectionObserver((entries)=>{
+    const observer = new IntersectionObserver((entries)=>{
       entries.forEach(entry=>{
         if(entry.isIntersecting){
           entry.target.classList.add('show');
         }
       });
-    }, { threshold: 0.12 });
+    }, {threshold:0.12});
+    reveals.forEach(el=>observer.observe(el));
 
-    reveals.forEach(el => revealObserver.observe(el));
+    // filtering
+    const tabs = document.querySelectorAll('.tab');
+    const cards = document.querySelectorAll('#matchCards .card');
 
-    // ===== Match Filter =====
-    const pills = document.querySelectorAll('.pill');
-    const cards = document.querySelectorAll('.match-card');
+    let activeType = 'all';
+    let activeTour = 'all';
 
-    pills.forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        pills.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        if(tab.dataset.filter){
+          document.querySelectorAll('.tab[data-filter]').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          activeType = tab.dataset.filter;
+        }
 
-        const filter = btn.getAttribute('data-filter');
+        if(tab.dataset.tour){
+          document.querySelectorAll('.tab[data-tour]').forEach(t=>t.classList.remove('active'));
+          tab.classList.add('active');
+          activeTour = tab.dataset.tour;
+        }
 
-        cards.forEach(card=>{
-          const type = card.getAttribute('data-type');
-          if(filter === 'all' || filter === type){
-            card.style.display = '';
-          }else{
-            card.style.display = 'none';
-          }
-        });
+        filterCards();
       });
     });
 
-    // ===== Smooth section jump if hash exists =====
-    if(window.location.hash){
-      const target = document.querySelector(window.location.hash);
-      if(target){
-        setTimeout(() => {
-          target.scrollIntoView({ behavior:'smooth', block:'start' });
-        }, 200);
-      }
+    function filterCards(){
+      cards.forEach(card=>{
+        const type = card.getAttribute('data-type');
+        const tour = card.getAttribute('data-tour');
+        const typeMatch = activeType === 'all' || activeType === type;
+        const tourMatch = activeTour === 'all' || activeTour === tour;
+
+        card.style.display = (typeMatch && tourMatch) ? '' : 'none';
+      });
     }
+
+    // fix active classes initially
+    const typeTabs = document.querySelectorAll('.tab[data-filter]');
+    const tourTabs = document.querySelectorAll('.tab[data-tour]');
+    if(typeTabs[0]) typeTabs[0].classList.add('active');
+    if(tourTabs[0]) tourTabs[0].classList.add('active');
   </script>
 </body>
 </html>
