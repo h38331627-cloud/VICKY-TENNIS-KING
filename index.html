@@ -1,193 +1,1677 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VICKY TENNIS KING - Cricket Match Updates</title>
+  <meta name="description" content="Daily cricket match updates, live match, upcoming matches, completed matches, schedule, stats and reports. Powered by Vicky Tennis King." />
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --bg1:#07111f;
+      --bg2:#0b1b30;
+      --card:#0f213b;
+      --card2:#132a49;
+      --text:#ffffff;
+      --muted:#b7c7e6;
+      --accent:#ffd54a;
+      --accent2:#00e5ff;
+      --danger:#ff4d4d;
+      --success:#2ecc71;
+      --live:#ff2f5b;
+      --border:rgba(255,255,255,.10);
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+    }
 
-<title>RAHUL TOSS FIXER</title>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-<!-- META PIXEL -->
-<script>
-!function(f,b,e,v,n,t,s){
-if(f.fbq)return;n=f.fbq=function(){
-n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)
-}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    html{
+      scroll-behavior:smooth;
+    }
 
-fbq('init', '1265282839024084');
-fbq('track', 'PageView');
-fbq('track', 'ViewContent');
-</script>
+    body{
+      background:
+        radial-gradient(circle at top right, rgba(0,229,255,.12), transparent 22%),
+        radial-gradient(circle at top left, rgba(255,213,74,.12), transparent 24%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
 
-<script src="https://cdn.tailwindcss.com"></script>
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
 
-<style>
-body{
-margin:0;
-font-family:sans-serif;
-background:linear-gradient(to bottom,#020617,#0f172a);
-color:white;
-}
+    .container{
+      width:min(1180px,92%);
+      margin:auto;
+    }
 
-/* FULL SCREEN */
-.main{
-height:100vh;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-padding:20px;
-}
+    /* ===== Floating Background ===== */
+    .bg-blur{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      overflow:hidden;
+      pointer-events:none;
+    }
 
-/* TITLE */
-.title{
-font-size:28px;
-font-weight:900;
-color:#facc15;
-text-align:center;
-}
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(60px);
+      opacity:.18;
+      animation:floatBlob 12s ease-in-out infinite alternate;
+    }
 
-/* CARD */
-.card{
-background:#111827;
-padding:20px;
-border-radius:16px;
-text-align:center;
-margin-top:15px;
-box-shadow:0 10px 25px rgba(0,0,0,0.5);
-}
+    .blob.one{
+      width:280px;height:280px;
+      background:#00e5ff;
+      top:8%;
+      left:-40px;
+    }
+    .blob.two{
+      width:300px;height:300px;
+      background:#ffd54a;
+      top:42%;
+      right:-80px;
+      animation-delay:2s;
+    }
+    .blob.three{
+      width:260px;height:260px;
+      background:#ff2f5b;
+      bottom:0;
+      left:30%;
+      animation-delay:1s;
+    }
 
-/* BUTTON */
-.btn{
-display:block;
-width:100%;
-padding:16px;
-border-radius:12px;
-font-weight:bold;
-text-align:center;
-margin-top:15px;
-transition:0.2s;
-}
+    @keyframes floatBlob{
+      from{transform:translateY(0) translateX(0) scale(1);}
+      to{transform:translateY(-30px) translateX(20px) scale(1.08);}
+    }
 
-.btn1{ background:#22c55e; }
-.btn2{ background:#2563eb; }
+    /* ===== Top Bar ===== */
+    .top-power{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(7,17,31,.75);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
 
-.btn:hover{
-transform:scale(1.05);
-}
+    .top-power .wrap{
+      width:min(1180px,92%);
+      margin:auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:12px 0;
+    }
 
-/* BADGE */
-.badge{
-background:#ef4444;
-padding:5px 10px;
-border-radius:20px;
-font-size:12px;
-display:inline-block;
-margin-top:8px;
-}
+    .power-badge{
+      text-align:center;
+      font-weight:900;
+      letter-spacing:1px;
+      font-size:clamp(16px,2vw,24px);
+      padding:10px 18px;
+      border-radius:999px;
+      color:#101010;
+      background:linear-gradient(90deg,var(--accent),#fff089,var(--accent));
+      box-shadow:0 0 0 1px rgba(255,255,255,.15), 0 8px 25px rgba(255,213,74,.25);
+      text-transform:uppercase;
+      animation:glowPulse 2s infinite;
+    }
 
-/* DISCLAIMER */
-.disclaimer{
-font-size:11px;
-color:#9ca3af;
-text-align:center;
-margin-top:15px;
-line-height:1.4;
-}
-</style>
+    @keyframes glowPulse{
+      0%,100%{transform:scale(1); box-shadow:0 0 0 1px rgba(255,255,255,.15), 0 8px 25px rgba(255,213,74,.25);}
+      50%{transform:scale(1.02); box-shadow:0 0 0 1px rgba(255,255,255,.18), 0 12px 32px rgba(255,213,74,.42);}
+    }
 
+    /* ===== Hero ===== */
+    .hero{
+      padding:28px 0 24px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    .hero-card,
+    .promo-card{
+      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+      border:1px solid var(--border);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-card{
+      padding:28px;
+      min-height:420px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      isolation:isolate;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,213,74,.18), transparent 20%),
+        radial-gradient(circle at 15% 80%, rgba(0,229,255,.15), transparent 22%);
+      z-index:-1;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:max-content;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--accent);
+      font-weight:800;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .live-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--live);
+      box-shadow:0 0 0 0 rgba(255,47,91,.8);
+      animation:pulseLive 1.4s infinite;
+    }
+
+    @keyframes pulseLive{
+      0%{box-shadow:0 0 0 0 rgba(255,47,91,.8);}
+      70%{box-shadow:0 0 0 12px rgba(255,47,91,0);}
+      100%{box-shadow:0 0 0 0 rgba(255,47,91,0);}
+    }
+
+    .hero h1{
+      font-size:clamp(30px,5vw,58px);
+      line-height:1.04;
+      margin-bottom:14px;
+      font-weight:900;
+      letter-spacing:.4px;
+    }
+
+    .hero h1 .gradient{
+      background:linear-gradient(90deg,#fff,#ffd54a,#00e5ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.75;
+      max-width:780px;
+      margin-bottom:22px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      font-weight:800;
+      border-radius:14px;
+      padding:14px 20px;
+      transition:.25s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-size:15px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),#fff089);
+      color:#101010;
+      box-shadow:0 10px 22px rgba(255,213,74,.22);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 28px rgba(255,213,74,.35);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.07);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .btn-secondary:hover{
+      transform:translateY(-2px);
+      background:rgba(255,255,255,.11);
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+      margin-top:auto;
+    }
+
+    .mini-stat{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:16px;
+      text-align:center;
+    }
+
+    .mini-stat h3{
+      font-size:26px;
+      margin-bottom:4px;
+      color:var(--accent);
+    }
+
+    .mini-stat p{
+      margin:0;
+      color:#dce7ff;
+      font-size:13px;
+      line-height:1.4;
+    }
+
+    .promo-card{
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      justify-content:space-between;
+    }
+
+    .promo-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+
+    .promo-title{
+      font-size:24px;
+      font-weight:900;
+      line-height:1.2;
+    }
+
+    .badge-live{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,47,91,.14);
+      border:1px solid rgba(255,47,91,.28);
+      color:#ffdbe3;
+      font-weight:800;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .match-score{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:18px;
+    }
+
+    .teams{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-bottom:12px;
+    }
+
+    .team-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding-bottom:10px;
+      border-bottom:1px dashed rgba(255,255,255,.10);
+    }
+
+    .team-row:last-child{
+      border-bottom:none;
+      padding-bottom:0;
+    }
+
+    .team-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .team-logo{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--accent),#ff8a00);
+      color:#101010;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      font-size:16px;
+      box-shadow:0 8px 20px rgba(0,0,0,.25);
+    }
+
+    .team-name{
+      font-size:16px;
+      font-weight:800;
+    }
+
+    .team-sub{
+      color:var(--muted);
+      font-size:12px;
+      margin-top:4px;
+    }
+
+    .team-score{
+      font-size:20px;
+      font-weight:900;
+      color:#fff;
+      text-align:right;
+    }
+
+    .match-note{
+      color:#d7e5ff;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .quick-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+
+    .quick-card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .quick-card h4{
+      font-size:13px;
+      color:var(--accent2);
+      margin-bottom:6px;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+    }
+
+    .quick-card p{
+      color:#fff;
+      font-weight:800;
+      line-height:1.45;
+      font-size:14px;
+    }
+
+    /* ===== Section ===== */
+    .section{
+      padding:12px 0 28px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:14px;
+      margin-bottom:18px;
+      flex-wrap:wrap;
+    }
+
+    .section-head h2{
+      font-size:clamp(22px,3vw,34px);
+      font-weight:900;
+      letter-spacing:.3px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      max-width:680px;
+      line-height:1.7;
+      font-size:15px;
+    }
+
+    .pill-tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .pill{
+      border:none;
+      cursor:pointer;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      color:#fff;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.08);
+      transition:.2s;
+    }
+
+    .pill.active,
+    .pill:hover{
+      background:linear-gradient(90deg,var(--accent),#fff089);
+      color:#101010;
+      transform:translateY(-1px);
+    }
+
+    /* ===== Cards Grid ===== */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .match-card{
+      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      position:relative;
+      overflow:hidden;
+      transition:.28s ease;
+    }
+
+    .match-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 36px rgba(0,0,0,.42);
+    }
+
+    .match-card::after{
+      content:"";
+      position:absolute;
+      inset:auto -40px -40px auto;
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,213,74,.12), transparent 70%);
+      pointer-events:none;
+    }
+
+    .card-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .tag.live{
+      color:#fff;
+      background:rgba(255,47,91,.16);
+      border-color:rgba(255,47,91,.28);
+    }
+
+    .tag.upcoming{
+      color:#101010;
+      background:linear-gradient(90deg,var(--accent),#fff089);
+    }
+
+    .tag.completed{
+      color:#d7ffe8;
+      background:rgba(46,204,113,.16);
+      border-color:rgba(46,204,113,.28);
+    }
+
+    .small-time{
+      color:var(--muted);
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .vs{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:16px;
+    }
+
+    .vs-team{
+      flex:1;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:14px;
+      text-align:center;
+    }
+
+    .vs-team .name{
+      font-size:18px;
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    .vs-team .meta{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .vs-center{
+      font-size:22px;
+      font-weight:900;
+      color:var(--accent);
+      min-width:42px;
+      text-align:center;
+    }
+
+    .card-bottom{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      color:#dbe8ff;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .info-chip{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      padding:10px 12px;
+      border-radius:14px;
+      flex:1;
+      min-width:130px;
+    }
+
+    .info-chip b{
+      display:block;
+      color:var(--accent2);
+      margin-bottom:4px;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.6px;
+    }
+
+    /* ===== Schedule ===== */
+    .schedule-wrap{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:18px;
+    }
+
+    .schedule-card,
+    .stats-card{
+      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .schedule-list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-top:10px;
+    }
+
+    .schedule-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      transition:.25s ease;
+    }
+
+    .schedule-item:hover{
+      transform:translateX(2px);
+      background:rgba(255,255,255,.07);
+    }
+
+    .date-box{
+      min-width:74px;
+      text-align:center;
+      padding:10px;
+      border-radius:16px;
+      background:linear-gradient(180deg,var(--accent),#fff089);
+      color:#101010;
+      font-weight:900;
+      box-shadow:0 10px 22px rgba(255,213,74,.18);
+    }
+
+    .date-box .day{
+      font-size:12px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+    }
+
+    .date-box .num{
+      font-size:26px;
+      line-height:1.1;
+    }
+
+    .schedule-main h4{
+      font-size:17px;
+      margin-bottom:5px;
+    }
+
+    .schedule-main p{
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .schedule-right{
+      text-align:right;
+      font-size:14px;
+      font-weight:800;
+      color:#fff;
+    }
+
+    .schedule-right span{
+      display:block;
+      color:var(--accent2);
+      margin-top:4px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    /* ===== Stats ===== */
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .stat-box .label{
+      color:var(--accent2);
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.7px;
+      margin-bottom:10px;
+    }
+
+    .stat-box .value{
+      font-size:26px;
+      font-weight:900;
+      margin-bottom:6px;
+    }
+
+    .stat-box .sub{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    /* ===== Updates ===== */
+    .updates{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .update-card{
+      background:linear-gradient(180deg, rgba(19,42,73,.88), rgba(12,27,48,.96));
+      border:1px solid var(--border);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:.28s ease;
+    }
+
+    .update-card:hover{
+      transform:translateY(-4px);
+    }
+
+    .update-cover{
+      height:160px;
+      background:
+        linear-gradient(135deg, rgba(255,213,74,.95), rgba(255,138,0,.92));
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-start;
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .update-cover::before{
+      content:"🏏";
+      position:absolute;
+      right:18px;
+      top:14px;
+      font-size:56px;
+      opacity:.22;
+      transform:rotate(-14deg);
+    }
+
+    .update-cover .cover-tag{
+      background:rgba(16,16,16,.18);
+      color:#101010;
+      font-weight:900;
+      padding:8px 12px;
+      border-radius:999px;
+      backdrop-filter:blur(4px);
+      font-size:12px;
+    }
+
+    .update-body{
+      padding:18px;
+    }
+
+    .update-body h3{
+      font-size:20px;
+      line-height:1.3;
+      margin-bottom:10px;
+    }
+
+    .update-body p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+      margin-bottom:14px;
+    }
+
+    .update-meta{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color:#dbe8ff;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    /* ===== CTA ===== */
+    .cta{
+      padding:18px 0 34px;
+    }
+
+    .cta-box{
+      background:
+        radial-gradient(circle at right top, rgba(0,229,255,.18), transparent 24%),
+        radial-gradient(circle at left bottom, rgba(255,213,74,.18), transparent 24%),
+        linear-gradient(180deg, rgba(19,42,73,.95), rgba(12,27,48,.98));
+      border:1px solid var(--border);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:28px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      align-items:center;
+    }
+
+    .cta-box h2{
+      font-size:clamp(24px,4vw,40px);
+      line-height:1.15;
+      margin-bottom:10px;
+      font-weight:900;
+    }
+
+    .cta-box p{
+      color:var(--muted);
+      line-height:1.8;
+      font-size:15px;
+      max-width:700px;
+    }
+
+    .cta-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    /* ===== Footer ===== */
+    footer{
+      padding:20px 0 40px;
+    }
+
+    .footer-box{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:center;
+      padding:18px 20px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+    }
+
+    .footer-left h3{
+      font-size:18px;
+      margin-bottom:6px;
+    }
+
+    .footer-left p{
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .footer-right{
+      text-align:right;
+      color:#dbe8ff;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* ===== Reveal ===== */
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:all .65s ease;
+    }
+
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1100px){
+      .hero-grid,
+      .schedule-wrap,
+      .cta-box{
+        grid-template-columns:1fr;
+      }
+
+      .cta-actions{
+        justify-content:flex-start;
+      }
+
+      .cards,
+      .updates{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+
+    @media (max-width: 768px){
+      .hero{
+        padding-top:18px;
+      }
+
+      .hero-card,
+      .promo-card,
+      .match-card,
+      .schedule-card,
+      .stats-card,
+      .update-card,
+      .cta-box{
+        border-radius:22px;
+      }
+
+      .hero-card{
+        min-height:auto;
+        padding:22px 18px;
+      }
+
+      .promo-card,
+      .schedule-card,
+      .stats-card,
+      .cta-box{
+        padding:18px;
+      }
+
+      .cards,
+      .updates,
+      .stats-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-stats{
+        grid-template-columns:1fr;
+      }
+
+      .quick-grid{
+        grid-template-columns:1fr;
+      }
+
+      .schedule-item{
+        grid-template-columns:1fr;
+        text-align:left;
+      }
+
+      .schedule-right{
+        text-align:left;
+      }
+
+      .footer-right{
+        text-align:left;
+      }
+    }
+
+    @media (max-width: 520px){
+      .container{
+        width:min(95%, 100%);
+      }
+
+      .power-badge{
+        font-size:14px;
+        padding:9px 14px;
+      }
+
+      .hero h1{
+        font-size:28px;
+      }
+
+      .btn{
+        width:100%;
+      }
+
+      .hero-actions{
+        flex-direction:column;
+      }
+
+      .vs{
+        flex-direction:column;
+      }
+
+      .vs-center{
+        transform:rotate(90deg);
+      }
+
+      .mini-stat h3{
+        font-size:24px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="main">
+  <div class="bg-blur">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
+  </div>
 
-<!-- TOP -->
-<div>
-<h1 class="title">RAHUL TOSS FIXER</h1>
+  <!-- ===== TOP POWERED BY ===== -->
+  <div class="top-power">
+    <div class="wrap">
+      <div class="power-badge">POWERED BY VICKY TENNIS KING</div>
+    </div>
+  </div>
 
-<div class="text-center mt-2">
-<span class="badge">🔥 LIMITED ACCESS</span>
-</div>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <div class="hero-card reveal">
+          <div class="eyebrow">
+            <span class="live-dot"></span>
+            DAILY CRICKET UPDATES • LIVE SCORES • MATCH REPORTS
+          </div>
 
-<div class="text-center mt-3 text-lg">
-⏳ Join Fast: <span id="countdown" class="text-yellow-300 font-bold">30</span>s
-</div>
+          <h1>
+            Cricket Match <span class="gradient">Updates, Schedule, Stats & Reports</span>
+          </h1>
 
-<div class="card">
-<p class="text-lg font-semibold">📢 Daily Toss Updates</p>
-<p class="text-sm mt-2">High Accuracy • Instant Access 👇</p>
-</div>
-</div>
+          <p>
+            Get daily cricket updates, live match tracking, upcoming fixtures, completed match reports,
+            scorecards, match stats, toss insights and schedule highlights — all in one premium landing page.
+            Stay connected with <strong>VICKY TENNIS KING</strong> for the latest sports action.
+          </p>
 
-<!-- BUTTONS -->
-<div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">
+              🚀 Join Telegram Channel
+            </a>
+            <a class="btn btn-secondary" href="#matches">
+              📅 Explore Match Sections
+            </a>
+          </div>
 
-<a href="https://t.me/+BZMHSu-IhjFlZjll" id="btn1">
-<div class="btn btn1">JOIN NOW 🚀</div>
-</a>
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <h3>24/7</h3>
+              <p>Match monitoring, update alerts and daily sports coverage.</p>
+            </div>
+            <div class="mini-stat">
+              <h3>3X</h3>
+              <p>Live, upcoming and completed match tracking on one page.</p>
+            </div>
+            <div class="mini-stat">
+              <h3>100%</h3>
+              <p>Fast mobile-friendly layout for instant cricket updates.</p>
+            </div>
+          </div>
+        </div>
 
-<a href="https://t.me/+BZMHSu-IhjFlZjll" id="btn2">
-<div class="btn btn2">GET ACCESS ⚡</div>
-</a>
+        <div class="promo-card reveal">
+          <div class="promo-top">
+            <div>
+              <div class="promo-title">Featured Live Match</div>
+              <div style="color: var(--muted); margin-top:6px; font-size:14px;">
+                Real-time styled preview block for your landing page
+              </div>
+            </div>
+            <div class="badge-live">LIVE NOW</div>
+          </div>
 
-<p class="disclaimer">
-⚠️ This page is for informational purposes only.  
-We do not guarantee any results, profits, or accuracy.  
-Users should act at their own discretion.  
-This page follows advertising guidelines and avoids misleading claims.
-</p>
+          <div class="match-score">
+            <div class="teams">
+              <div class="team-row">
+                <div class="team-left">
+                  <div class="team-logo">IND</div>
+                  <div>
+                    <div class="team-name">India</div>
+                    <div class="team-sub">20 overs • Batting</div>
+                  </div>
+                </div>
+                <div class="team-score">186/5</div>
+              </div>
 
-</div>
+              <div class="team-row">
+                <div class="team-left">
+                  <div class="team-logo" style="background:linear-gradient(135deg,#00e5ff,#7cf5ff);">AUS</div>
+                  <div>
+                    <div class="team-name">Australia</div>
+                    <div class="team-sub">Target: 187</div>
+                  </div>
+                </div>
+                <div class="team-score">94/3</div>
+              </div>
+            </div>
 
-</div>
+            <div class="match-note">
+              Australia need <strong>93 runs</strong> from <strong>54 balls</strong>. Current run rate is climbing and
+              the chase is getting intense in the middle overs.
+            </div>
+          </div>
 
-<script>
+          <div class="quick-grid">
+            <div class="quick-card">
+              <h4>Top Performer</h4>
+              <p>Virat Kohli — 72 (41) with 6 fours and 3 sixes.</p>
+            </div>
+            <div class="quick-card">
+              <h4>Bowling Watch</h4>
+              <p>Bumrah — 2 wickets, economy 5.7 in pressure overs.</p>
+            </div>
+            <div class="quick-card">
+              <h4>Match Time</h4>
+              <p id="currentTime">Loading current time...</p>
+            </div>
+            <div class="quick-card">
+              <h4>Next Update</h4>
+              <p>Powerplay summary, wicket alerts and chase equation refresh.</p>
+            </div>
+          </div>
+        </div>
 
-let timeLeft = 30;
-let leadTracked = false;
+      </div>
+    </div>
+  </section>
 
-const countdown = document.getElementById("countdown");
+  <!-- ===== MATCHES ===== -->
+  <section class="section" id="matches">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Match Center</h2>
+          <p>
+            Browse live matches, upcoming fixtures and completed results. These cards are designed for a sports landing page feel and can be edited anytime with your latest updates.
+          </p>
+          <div class="pill-tabs">
+            <button class="pill active" data-filter="all">All Matches</button>
+            <button class="pill" data-filter="live">Live Match</button>
+            <button class="pill" data-filter="upcoming">Upcoming Match</button>
+            <button class="pill" data-filter="completed">Completed Match</button>
+          </div>
+        </div>
+      </div>
 
-const timer = setInterval(() => {
-timeLeft--;
-countdown.innerText = timeLeft;
+      <div class="cards" id="matchCards">
+        <!-- LIVE -->
+        <div class="match-card reveal" data-type="live">
+          <div class="card-top">
+            <div class="tag live">🔴 Live Match</div>
+            <div class="small-time">Updated 2 mins ago</div>
+          </div>
 
-if(timeLeft === 5 && !leadTracked){
-   fbq('track', 'Lead', {
-     content_name: 'Telegram Join',
-     value: 1,
-     currency: 'INR'
-   });
-   leadTracked = true;
-}
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">India</div>
+              <div class="meta">186/5 (20)</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">Australia</div>
+              <div class="meta">94/3 (11)</div>
+            </div>
+          </div>
 
-if(timeLeft < 0){
-clearInterval(timer);
-window.location.href = "https://t.me/+BZMHSu-IhjFlZjll";
-}
-},1000);
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Venue</b>
+              Wankhede Stadium, Mumbai
+            </div>
+            <div class="info-chip">
+              <b>Status</b>
+              Australia need 93 runs in 54 balls
+            </div>
+          </div>
+        </div>
 
-/* TRACKING */
-function trackLead(){
-if(!leadTracked){
-fbq('track', 'Lead', {
-  content_name: 'Telegram Join',
-  value: 1,
-  currency: 'INR'
-});
-leadTracked = true;
-}
-}
+        <!-- UPCOMING -->
+        <div class="match-card reveal" data-type="upcoming">
+          <div class="card-top">
+            <div class="tag upcoming">Upcoming Match</div>
+            <div class="small-time">Today • 7:30 PM</div>
+          </div>
 
-document.getElementById("btn1").onclick = trackLead;
-document.getElementById("btn2").onclick = trackLead;
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">CSK</div>
+              <div class="meta">Home Fixture</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">MI</div>
+              <div class="meta">Away Fixture</div>
+            </div>
+          </div>
 
-</script>
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Series</b>
+              T20 League Clash
+            </div>
+            <div class="info-chip">
+              <b>Focus</b>
+              Toss, playing XI and key fantasy picks
+            </div>
+          </div>
+        </div>
 
+        <!-- COMPLETED -->
+        <div class="match-card reveal" data-type="completed">
+          <div class="card-top">
+            <div class="tag completed">Completed</div>
+            <div class="small-time">Yesterday</div>
+          </div>
+
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">England</div>
+              <div class="meta">164/8 (20)</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">Pakistan</div>
+              <div class="meta">168/6 (19.2)</div>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Result</b>
+              Pakistan won by 4 wickets
+            </div>
+            <div class="info-chip">
+              <b>Player of Match</b>
+              Rizwan • 61 off 39
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE 2 -->
+        <div class="match-card reveal" data-type="live">
+          <div class="card-top">
+            <div class="tag live">🔴 Live Match</div>
+            <div class="small-time">Just now</div>
+          </div>
+
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">SRH</div>
+              <div class="meta">142/4 (15.4)</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">KKR</div>
+              <div class="meta">Yet to bat</div>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Momentum</b>
+              Run rate 9.06, final overs loading
+            </div>
+            <div class="info-chip">
+              <b>Highlight</b>
+              Set batter nearing fifty
+            </div>
+          </div>
+        </div>
+
+        <!-- UPCOMING 2 -->
+        <div class="match-card reveal" data-type="upcoming">
+          <div class="card-top">
+            <div class="tag upcoming">Upcoming Match</div>
+            <div class="small-time">Tomorrow • 3:00 PM</div>
+          </div>
+
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">South Africa</div>
+              <div class="meta">ODI Fixture</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">New Zealand</div>
+              <div class="meta">ODI Fixture</div>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Preview</b>
+              Pitch report and bowling-friendly conditions
+            </div>
+            <div class="info-chip">
+              <b>Watch</b>
+              Toss impact and opening partnership
+            </div>
+          </div>
+        </div>
+
+        <!-- COMPLETED 2 -->
+        <div class="match-card reveal" data-type="completed">
+          <div class="card-top">
+            <div class="tag completed">Completed</div>
+            <div class="small-time">2 days ago</div>
+          </div>
+
+          <div class="vs">
+            <div class="vs-team">
+              <div class="name">Bangladesh</div>
+              <div class="meta">211 all out</div>
+            </div>
+            <div class="vs-center">VS</div>
+            <div class="vs-team">
+              <div class="name">Sri Lanka</div>
+              <div class="meta">214/5</div>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="info-chip">
+              <b>Result</b>
+              Sri Lanka won by 5 wickets
+            </div>
+            <div class="info-chip">
+              <b>Turning Point</b>
+              86-run middle order stand
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCHEDULE + STATS ===== -->
+  <section class="section" id="schedule">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Daily Match Schedule & Stats</h2>
+          <p>
+            A clean dashboard section for daily fixtures, time slots, tournament notes and overall cricket performance indicators.
+          </p>
+        </div>
+      </div>
+
+      <div class="schedule-wrap">
+        <div class="schedule-card reveal">
+          <h3 style="font-size:26px; margin-bottom:6px;">Upcoming Match Schedule</h3>
+          <p style="color:var(--muted); line-height:1.7; margin-bottom:8px;">
+            Daily match listing area — you can replace these fixtures with your own daily updates whenever needed.
+          </p>
+
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="date-box">
+                <div class="day">Mon</div>
+                <div class="num">24</div>
+              </div>
+              <div class="schedule-main">
+                <h4>India vs Australia</h4>
+                <p>T20 International • Evening match • Toss update before start.</p>
+              </div>
+              <div class="schedule-right">
+                7:30 PM
+                <span>Prime Match</span>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="date-box">
+                <div class="day">Tue</div>
+                <div class="num">25</div>
+              </div>
+              <div class="schedule-main">
+                <h4>CSK vs MI</h4>
+                <p>League showdown • Big rivalry • Fantasy and pitch report focus.</p>
+              </div>
+              <div class="schedule-right">
+                3:30 PM
+                <span>Weekend Buzz</span>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="date-box">
+                <div class="day">Wed</div>
+                <div class="num">26</div>
+              </div>
+              <div class="schedule-main">
+                <h4>Pakistan vs England</h4>
+                <p>Night match • Key bowling battle and middle overs pressure phase.</p>
+              </div>
+              <div class="schedule-right">
+                8:00 PM
+                <span>Watchlist</span>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="date-box">
+                <div class="day">Thu</div>
+                <div class="num">27</div>
+              </div>
+              <div class="schedule-main">
+                <h4>South Africa vs New Zealand</h4>
+                <p>ODI contest • Swing conditions and all-rounder matchup expected.</p>
+              </div>
+              <div class="schedule-right">
+                1:30 PM
+                <span>Day Match</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-card reveal">
+          <h3 style="font-size:26px; margin-bottom:6px;">Cricket Match Stats</h3>
+          <p style="color:var(--muted); line-height:1.7;">
+            Showcase key numbers, form trends and update summaries in a premium card layout.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="label">Today Matches</div>
+              <div class="value">08</div>
+              <div class="sub">Live + scheduled fixtures across tournaments and leagues.</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="label">Live Matches</div>
+              <div class="value">02</div>
+              <div class="sub">Currently active games with score updates and momentum tracking.</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="label">Highest Score</div>
+              <div class="value">212/4</div>
+              <div class="sub">Top innings benchmark from the latest completed match set.</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="label">Best Strike Rate</div>
+              <div class="value">186.5</div>
+              <div class="sub">Fastest scoring performance from a top-order batter recently.</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="label">Best Bowling</div>
+              <div class="value">4/19</div>
+              <div class="sub">Most impactful spell recorded in the recent fixtures board.</div>
+            </div>
+
+            <div class="stat-box">
+              <div class="label">Next Big Match</div>
+              <div class="value">CSK vs MI</div>
+              <div class="sub">One of the biggest fixtures lined up for the next update cycle.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UPDATES ===== -->
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Daily Cricket Updates & Reports</h2>
+          <p>
+            Use these cards for toss reports, match previews, score updates, result summaries and community-style daily sports insights.
+          </p>
+        </div>
+      </div>
+
+      <div class="updates">
+        <div class="update-card reveal">
+          <div class="update-cover">
+            <div class="cover-tag">Match Preview</div>
+          </div>
+          <div class="update-body">
+            <h3>Big Evening Clash: Key Players To Watch Before Toss</h3>
+            <p>
+              Track opening combinations, bowling matchups, likely impact players and toss advantage before the game begins.
+            </p>
+            <div class="update-meta">
+              <span>Preview Desk</span>
+              <span>5 min read</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="update-card reveal">
+          <div class="update-cover" style="background:linear-gradient(135deg, rgba(0,229,255,.95), rgba(0,110,255,.9));">
+            <div class="cover-tag">Live Report</div>
+          </div>
+          <div class="update-body">
+            <h3>Live Chase Alert: Required Run Rate Climbs After Wicket Burst</h3>
+            <p>
+              Momentum swings, wickets in clusters, middle-over control and pressure moments can be highlighted here in live format.
+            </p>
+            <div class="update-meta">
+              <span>Live Center</span>
+              <span>Updated now</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="update-card reveal">
+          <div class="update-cover" style="background:linear-gradient(135deg, rgba(46,204,113,.95), rgba(9,125,71,.92));">
+            <div class="cover-tag">Result Summary</div>
+          </div>
+          <div class="update-body">
+            <h3>Completed Match Report: Strong Finish Seals Comfortable Win</h3>
+            <p>
+              Add result breakdown, player of the match, turning points, innings summary and bowling performance recap in this section.
+            </p>
+            <div class="update-meta">
+              <span>Post Match</span>
+              <span>8 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <h2>Join For Daily Cricket Match Updates, Schedules & Match Reports</h2>
+          <p>
+            Stay connected for live match alerts, upcoming schedules, completed results, score trends, cricket analysis,
+            report cards and daily sports coverage — all powered under the <strong>VICKY TENNIS KING</strong> brand.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="https://t.me/+CGt7uM_ZsZg4OWRl" target="_blank">
+            📲 Join Telegram Now
+          </a>
+          <a class="btn btn-secondary" href="#schedule">
+            📊 View Schedule & Stats
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-box reveal">
+        <div class="footer-left">
+          <h3>VICKY TENNIS KING</h3>
+          <p>
+            Cricket match updates • Live score style cards • Upcoming fixtures • Completed results • Daily schedule • Match stats
+          </p>
+        </div>
+        <div class="footer-right">
+          <div><strong>Powered By:</strong> VICKY TENNIS KING</div>
+          <div id="footerDate">Loading date...</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Current Time & Date =====
+    function updateClock(){
+      const now = new Date();
+      const optionsTime = {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      };
+      const optionsDate = {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      };
+
+      const timeText = now.toLocaleTimeString('en-IN', optionsTime);
+      const dateText = now.toLocaleDateString('en-IN', optionsDate);
+
+      const timeEl = document.getElementById('currentTime');
+      const footerDate = document.getElementById('footerDate');
+
+      if(timeEl) timeEl.textContent = timeText;
+      if(footerDate) footerDate.textContent = dateText;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // ===== Reveal On Scroll =====
+    const reveals = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => revealObserver.observe(el));
+
+    // ===== Match Filter =====
+    const pills = document.querySelectorAll('.pill');
+    const cards = document.querySelectorAll('.match-card');
+
+    pills.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        pills.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        cards.forEach(card=>{
+          const type = card.getAttribute('data-type');
+          if(filter === 'all' || filter === type){
+            card.style.display = '';
+          }else{
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ===== Smooth section jump if hash exists =====
+    if(window.location.hash){
+      const target = document.querySelector(window.location.hash);
+      if(target){
+        setTimeout(() => {
+          target.scrollIntoView({ behavior:'smooth', block:'start' });
+        }, 200);
+      }
+    }
+  </script>
 </body>
 </html>
